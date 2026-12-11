@@ -30,8 +30,8 @@
   <section id="windborne">
     <h2>Windborne</h2>
     <p>房主操纵扫帚飞过花田、掠过水面并在屋顶着陆，另一名骑手自动跟飞。Windows 独立游戏窗口连续实录。</p>
-    <h3>房主视角 · 4 分 43 秒</h3>
-    <video controls playsinline preload="metadata" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" src="Windborne-full.mp4?v=host-flight"></video>
+    <h3>房主视角 · 4 分 43 秒 · 720p</h3>
+    <video controls playsinline preload="metadata" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆"></video>
   </section>
   <section id="ringcraft">
     <h2>RingCraft</h2>
@@ -46,4 +46,16 @@
   <p>视频加载缓慢时，可切换到另一个站点观看。</p>
   <nav aria-label="播放站点"><a href="https://redtidev1918.github.io/UE-Demos/">GitHub 主站</a><a href="https://ue-demos.redtidev1918.workers.dev/">Cloudflare 备用站</a></nav>
 </footer>
+<script src="vendor/hls.light.min.js"></script>
+<script>
+  const flight = document.querySelector('#windborne video');
+  const playlist = 'media/windborne-720p/flight.m3u8';
+  if (flight.canPlayType('application/vnd.apple.mpegurl')) {
+    flight.src = playlist;
+  } else if (window.Hls && Hls.isSupported()) {
+    const player = new Hls();
+    player.loadSource(playlist);
+    player.attachMedia(flight);
+  }
+</script>
 </html>
