@@ -56,13 +56,16 @@
         <button id="inspect" aria-expanded="false" aria-controls="chapters">技术看点 <span>＋</span></button>
       </div>
       <div id="chapters" hidden></div>
+      <p class="note" hidden><b>飞行同步</b>　客户端先响应自己的飞行输入。收到服务器校正后，再从校正位置重放还没确认的输入。这段实录展示的是飞行效果，没有测量网络延迟。</p>
+      <p class="note" hidden><b>建造用料</b>　村民接单时先预留建材。即使木头还在仓里，铺路也不能花掉已经预留的那一份。</p>
+      <p class="note" hidden><b>命中判定</b>　只在出拳动画的有效时段内扫掠拳套路径。同一拳一旦判定接触，就不会在下一帧重复结算。<a href="https://github.com/redtidev1918/RingCraft">查看 RingCraft 源码</a></p>
     </div>
     <div id="step"><span id="num">01</span> / 03
       <button aria-label="上一部">←</button><button aria-label="下一部">→</button>
     </div>
   </section>
   <section id="library" aria-label="全部作品">
-    <h2>精选作品 <small>SELECTED WORKS</small></h2>
+    <h2 id="works">精选作品 <small>SELECTED WORKS</small></h2>
     <div id="tiles">
       <button id="windborne" class="tile" aria-pressed="true">
         <span class="art"><img src="media/water.webp" alt=""><time>04:43</time></span>
@@ -78,6 +81,7 @@
       </button>
     </div>
   </section>
+<noscript><p>播放器需要 JavaScript。也可以直接下载原视频：<a href="HexKingdom.mp4?v=first-winter">HexKingdom</a>、<a href="Windborne-full.mp4">Windborne</a>、<a href="RingCraft-highlight.mp4">RingCraft 精华</a>、<a href="RingCraft.mp4">RingCraft 完整版</a>。</p></noscript>
 </main>
 <!-- Keep Pico scoped to the gallery so its button rules do not affect Video.js. -->
 <dialog id="screen" aria-labelledby="film-title">
@@ -147,6 +151,7 @@
   covers[0] = hero.cloneNode();
   function expand(open) {
     chapters.hidden = !open;
+    document.querySelectorAll('.note').forEach((note,i) => note.hidden = !open || i !== current);
     inspect.setAttribute('aria-expanded', open);
     inspect.querySelector('span').textContent = open ? '−' : '＋';
   }

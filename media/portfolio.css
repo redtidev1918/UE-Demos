@@ -178,3 +178,6 @@ h2 small{color:#9399a3;font-size:11px}
  .art time{font-size:10px;right:5px;bottom:5px}
  h2{font-size:18px;margin-bottom:14px}
 }
+.note{max-width:min(530px,88vw);padding:12px 16px;background:#101419ef;color:#eef0f4;font-size:14px;line-height:1.7;margin:12px 0 0}
+.note b,.note a,noscript a{color:var(--lime)}
+.note a{margin-left:8px}
