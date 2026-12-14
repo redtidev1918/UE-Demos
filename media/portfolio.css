@@ -206,3 +206,27 @@ h2 small{color:#9399a3;font-size:11px}
  #full-inspect span{margin-left:4px}
  .actions:has(.full:not([hidden])) button{padding:0 10px}
 }
+.shortcuts,.shortcuts div,#water-demo header,#water-demo footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.shortcuts{padding:0 var(--pad);background:#181c22;font-size:14px;min-height:50px}
+.shortcuts a,.shortcuts button{color:var(--lime);text-decoration:none;padding:12px 0}
+.shortcuts strong{color:white}
+#jump-water{color:#73ecf1}
+#jump-water strong{margin-right:14px}
+.shortcuts a:hover,.shortcuts button:hover{text-decoration:underline}
+#water-demo{width:min(94vw,980px);padding:0;border:0;background:#171b20;color:white}
+#water-demo::backdrop{background:#06090edb}
+#water-demo header,#water-demo footer,#water-demo p{margin:0;padding:12px 20px}
+#water-demo h2{margin:0;font-size:17px}
+#water-demo form button{font-size:25px;width:34px}
+#water-demo canvas:not([hidden]){display:block;aspect-ratio:2.25;width:100%;touch-action:none;cursor:crosshair}
+#water-demo p{font-size:14px;line-height:1.65;color:#d1d7dd}
+#water-demo footer{font-size:14px;gap:6px;flex-wrap:wrap}
+#water-film{background:var(--lime);color:#101611;font-weight:650;padding:12px}
+@media(max-width:760px){
+ .shortcuts{display:block;font-size:13px}
+ .shortcuts div{gap:4px;border-bottom:1px solid #34383d}
+ #jump-water{display:flex;justify-content:space-between}
+ #water-demo canvas:not([hidden]){aspect-ratio:1.2}
+ #water-demo footer,#water-demo header,#water-demo p{padding:10px 12px}
+}
+@media(max-width:360px){.shortcuts{font-size:12px}}

@@ -7,7 +7,7 @@
   <title>Redtide1918 · Unreal Engine 游戏作品集</title>
   <link rel="stylesheet" href="vendor/pico/pico.conditional.blue.min.css">
   <link rel="stylesheet" href="vendor/videojs/video-js.min.css">
-  <link rel="stylesheet" href="media/portfolio.css?v=match1">
+  <link rel="stylesheet" href="media/portfolio.css?v=wake1">
   <script defer src="vendor/videojs/video.min.js"></script>
   <script defer src="vendor/videojs/zh-CN.js"></script>
 </head>
@@ -45,6 +45,13 @@
 
 </div>
 <main>
+  <nav class="shortcuts" aria-label="作品直达">
+    <div><strong>RingCraft</strong>
+      <button id="jump-play">▶ 完整对局 02:36</button>
+      <a id="jump-notes" href="#ringcraft-full">6 个技术看点 ↓</a>
+    </div>
+    <a id="jump-water" href="#wake"><strong>Windborne</strong> 互动着色器 · 掠水尾流 ↗</a>
+  </nav>
   <section id="stage" aria-label="当前作品">
     <div id="scene"><img src="media/wind.webp" fetchpriority="high" alt=""><canvas hidden></canvas></div>
     <div id="intro" aria-live="polite">
@@ -83,6 +90,14 @@
 <noscript><p>播放器需要 JavaScript。也可以直接下载原视频：<a href="HexKingdom.mp4?v=first-winter">HexKingdom</a>、<a href="Windborne-full.mp4">Windborne</a>、<a href="RingCraft-highlight.mp4">RingCraft 精华</a>、<a href="RingCraft.mp4">RingCraft 完整版</a>。</p></noscript>
 </main>
 <!-- Keep Pico scoped to the gallery so its button rules do not affect Video.js. -->
+<dialog id="water-demo" aria-labelledby="water-title">
+  <header><h2 id="water-title">Windborne · 掠水尾流</h2>
+    <form method="dialog"><button aria-label="关闭演示">×</button></form>
+  </header>
+  <canvas aria-label="移动鼠标或用手指划过水面，改变飞行轨迹"></canvas>
+  <p id="water-help">在水面上滑动，观察尾流扩散。WebGL 2 根据最近 24 个轨迹点实时计算波峰、折射和泡沫。</p>
+  <footer><button id="motion">暂停动画</button><button id="water-film">▶ 看 UE 实机掠水 01:19</button></footer>
+</dialog>
 <dialog id="screen" aria-labelledby="film-title">
   <header>
     <h2 id="film-title"></h2>
@@ -229,7 +244,49 @@
     hero.src = covers[index].src;
     transition?.(covers[old],covers[index],!reduce.matches);
   }
+  const water = document.querySelector('#water-demo');
+  const motion = document.querySelector('#motion');
+  const jumpWater = document.querySelector('#jump-water');
+  let renderWater;
+  async function openWater(){
+    if(water.open) return;
+    water.showModal();
+    const canvas = water.querySelector('canvas');
+    try {
+      if(!renderWater) renderWater = (await import('./media/wake.js')).wake(canvas,reduce);
+      if(!water.open) return;
+      motion.disabled = false;
+      motion.hidden = reduce.matches;
+      motion.textContent = '暂停动画';
+      renderWater();
+    } catch {
+      motion.hidden = canvas.hidden = true;
+      document.querySelector('#water-help').textContent = '当前浏览器无法运行 WebGL 2，可直接观看下方 UE 实机片段。';
+    }
+  }
+  motion.onclick = () => {
+    const pause = motion.textContent === '暂停动画';
+    renderWater(pause);
+    motion.textContent = pause ? '继续动画' : '暂停动画';
+  };
+  motion.disabled = true;
+  water.addEventListener('close',()=>{
+    if(location.hash==='#wake') history.replaceState(null,'','#'+tiles[current].id);
+  });
+  document.querySelector('#water-film').onclick = () => {
+    water.close();
+    choose(0);
+    watch(jumpWater,projects[0].watch,79);
+  };
+  document.querySelector('#jump-play').onclick = e => watch(e.currentTarget,match.watch);
+  document.querySelector('#jump-notes').onclick = e => {
+    e.preventDefault();
+    history.replaceState(null,'','#ringcraft-full');
+    fromHash();
+  };
   function fromHash() {
+    if(location.hash==='#wake') return openWater();
+    if(water.open) water.close();
     if (location.hash === '#ringcraft-full') {
       select(2);
       showChapters(fullInspect);
