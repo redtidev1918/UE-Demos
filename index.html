@@ -1,246 +1,288 @@
 <!doctype html>
-<html lang="zh-CN" data-bs-theme="dark">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Redtide1918 · Unreal Engine 游戏作品集</title>
-<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="vendor/videojs/video-js.min.css">
-<link rel="stylesheet" href="media/portfolio.css">
-<script id="bootstrap-js" defer src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
-<script defer src="vendor/videojs/video.min.js"></script>
-<script defer src="vendor/videojs/zh-CN.js"></script>
+<meta name="description" content="Redtide1918 的 Unreal Engine 游戏开发作品集：HexKingdom、Windborne、RingCraft。">
+<title>UE 游戏作品集 · Redtide1918</title>
+<style>
+@import url("vendor/pico/pico.conditional.min.css") layer(pico);
+:root{color-scheme:dark;background:#101010;color:#f2f2f2;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;--line:#333;--muted:#ababab}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.55}
+button,a,summary{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.22em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #ddd;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(100% - 36px,1088px);margin-inline:auto}
+.top{min-height:62px;display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.wordmark{font-weight:720;letter-spacing:-.025em;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}
+nav a,.foot a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;color:var(--muted)}
+nav a:hover,.foot a:hover,.more:hover{color:#fff}
+.intro{padding:35px 0 25px}
+.eyebrow,.meta, time,.foot{font-variant-numeric:tabular-nums}
+.eyebrow{font:600 .72rem/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin:0 0 9px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.78rem,4.6vw,3.15rem);line-height:1.16;letter-spacing:-.045em}
+.lede{margin-top:10px;color:var(--muted);font-size:.94rem}
+.projects{display:grid;gap:17px;align-items:start}
+.project{border:1px solid var(--line);border-radius:0;background:var(--tile,#171717);min-width:0;scroll-margin-top:14px;margin:0;padding:0;box-shadow:none}
+.project:target{border-color:#999}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;border-bottom:1px solid var(--line);background:#1e1e1e}
+.content{padding:16px 16px 0}
+.meta{color:var(--muted);font-size:.78rem;margin-bottom:4px}
+h2{font-size:1.4rem;line-height:1.2;letter-spacing:-.025em}
+.description{color:#c4c4c4;font-size:.89rem;margin:8px 0 14px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
+.watch{border:1px solid #e8e8e8;border-radius:0;background:#ededed;color:#111;font-size:.84rem;font-weight:680;min-height:44px;padding:7px 11px;display:inline-flex;align-items:center;gap:8px}
+.watch:hover{background:#fff}
+.watch svg{width:.82rem;height:.82rem;fill:currentColor;flex:none}
+.watch time{border-left:1px solid #bbb;padding-left:7px;font-size:.77rem}
+.more{border:0;background:transparent;color:#c9c9c9;box-shadow:none;font-size:.81rem;padding:6px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+details{border-top:1px solid var(--line);padding:0 16px;margin:0}
+summary{cursor:pointer;min-height:44px;padding:11px 0;font-size:.82rem;color:#d2d2d2;margin:0}
+details p{color:var(--muted);font-size:.83rem;padding-bottom:14px}
+.foot{margin-top:28px;border-top:1px solid var(--line);gap:6px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 0 20px;color:var(--muted);font-size:.8rem}
+#hexkingdom{--tile:#1c211c;--accent:#bbd3a3}
+#windborne{--tile:#172524;--accent:#a4dbd2}
+#ringcraft{--tile:#281e20;--accent:#edb6bd}
+.meta{color:var(--accent);font-weight:550}
+.pico .project h2{color:#f4f4f4}
+.pico .project a{color:var(--accent)}
+.pico details summary:not([role]){color:#d5d5d5}
+.pico details summary:not([role]):focus-visible{color:white;outline:2px solid #ddd;outline-offset:2px}
+.pico details[open]>summary{margin-bottom:0}
+.pico .watch:focus-visible,.pico .more:focus-visible{outline:2px solid #eee;outline-offset:4px;box-shadow:none}
+@media(min-width:620px){
+ .intro{padding:45px 0 28px}
+ .projects{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+ #hexkingdom{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
+ #hexkingdom .cover{grid-row:1/span 2;min-height:100%;height:0;border-bottom:0;border-right:1px solid var(--line)}
+}
+@media(min-width:920px){
+ .projects{grid-template-columns:1.1fr 1fr;grid-template-areas:"hex wind" "hex ring";align-items:stretch}
+ #hexkingdom{grid-area:hex;display:flex;flex-direction:column}
+ #hexkingdom .cover{flex:1;height:auto;min-height:255px;aspect-ratio:auto;border-right:0;border-bottom:1px solid var(--line)}
+ #windborne{grid-area:wind}
+ #ringcraft{grid-area:ring}
+ #windborne,#ringcraft{display:grid;grid-template-columns:42% 1fr}
+ #windborne .cover,#ringcraft .cover{grid-row:1/span 2;height:0;min-height:100%;border-bottom:0;border-right:1px solid var(--line)}
+}
+@media(max-width:390px){.shell{width:calc(100% - 24px)}.top{gap:8px}nav{gap:0 8px}}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(100% - 20px,960px);max-height:calc(100dvh - 22px);border:1px solid #444;border-radius:8px;padding:0;background:#151515;color:#f2f2f2;overscroll-behavior:contain}
+dialog::backdrop{background:#000c}
+.screen-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.screen-head h2{font-size:.96rem}
+.screen-head a{display:inline-flex;min-height:44px;align-items:center;color:#d0d0d0;font-size:.8rem}
+.screen-controls{display:flex;align-items:center;gap:10px;flex:none}
+.close{background:none;color:inherit;border:1px solid #444;border-radius:5px;width:44px;height:44px;font-size:1.25rem}
+#film{aspect-ratio:16/9;background:#080808}
+#film>video,#film>.video-js{display:block;width:100%;height:100%}
+#hint{padding:9px 12px;color:#c7c7c7;font-size:.82rem}
+</style>
 </head>
-<body>
-<!-- Bootstrap Icons 1.13.2, MIT license in vendor/bootstrap-icons/LICENSE -->
-<svg xmlns="http://www.w3.org/2000/svg" class="d-none" aria-hidden="true"><symbol id="i-play-fill" viewBox="0 0 16 16">
-  <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
-</symbol><symbol id="i-clock" viewBox="0 0 16 16">
-  <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
-  <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
-</symbol><symbol id="i-arrow-up-right" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/>
-</symbol><symbol id="i-github" viewBox="0 0 16 16">
-  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-</symbol><symbol id="i-globe2" viewBox="0 0 16 16">
-  <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855q-.215.403-.395.872c.705.157 1.472.257 2.282.287zM4.249 3.539q.214-.577.481-1.078a7 7 0 0 1 .597-.933A7 7 0 0 0 3.051 3.05q.544.277 1.198.49zM3.509 7.5c.036-1.07.188-2.087.436-3.008a9 9 0 0 1-1.565-.667A6.96 6.96 0 0 0 1.018 7.5zm1.4-2.741a12.3 12.3 0 0 0-.4 2.741H7.5V5.091c-.91-.03-1.783-.145-2.591-.332M8.5 5.09V7.5h2.99a12.3 12.3 0 0 0-.399-2.741c-.808.187-1.681.301-2.591.332zM4.51 8.5c.035.987.176 1.914.399 2.741A13.6 13.6 0 0 1 7.5 10.91V8.5zm3.99 0v2.409c.91.03 1.783.145 2.591.332.223-.827.364-1.754.4-2.741zm-3.282 3.696q.18.469.395.872c.552 1.035 1.218 1.65 1.887 1.855V11.91c-.81.03-1.577.13-2.282.287zm.11 2.276a7 7 0 0 1-.598-.933 9 9 0 0 1-.481-1.079 8.4 8.4 0 0 0-1.198.49 7 7 0 0 0 2.276 1.522zm-1.383-2.964A13.4 13.4 0 0 1 3.508 8.5h-2.49a6.96 6.96 0 0 0 1.362 3.675c.47-.258.995-.482 1.565-.667m6.728 2.964a7 7 0 0 0 2.275-1.521 8.4 8.4 0 0 0-1.197-.49 9 9 0 0 1-.481 1.078 7 7 0 0 1-.597.933M8.5 11.909v3.014c.67-.204 1.335-.82 1.887-1.855q.216-.403.395-.872A12.6 12.6 0 0 0 8.5 11.91zm3.555-.401c.57.185 1.095.409 1.565.667A6.96 6.96 0 0 0 14.982 8.5h-2.49a13.4 13.4 0 0 1-.437 3.008M14.982 7.5a6.96 6.96 0 0 0-1.362-3.675c-.47.258-.995.482-1.565.667.248.92.4 1.938.437 3.008zM11.27 2.461q.266.502.482 1.078a8.4 8.4 0 0 0 1.196-.49 7 7 0 0 0-2.275-1.52c.218.283.418.597.597.932m-.488 1.343a8 8 0 0 0-.395-.872C9.835 1.897 9.17 1.282 8.5 1.077V4.09c.81-.03 1.577-.13 2.282-.287z"/>
-</symbol><symbol id="i-chevron-down" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
-</symbol><symbol id="i-arrow-left" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
-</symbol><symbol id="i-arrow-right" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-</symbol><symbol id="i-grid-fill" viewBox="0 0 16 16">
-  <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z"/>
-</symbol><symbol id="i-list-ul" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m-3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
-</symbol><symbol id="i-arrow-up" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
-</symbol></svg>
-<header>
-  <div class="bounds top">
-    <h1><a href="./" class="brand" aria-label="Redtide1918 游戏作品集"><span class="mark" aria-hidden="true"></span>REDTIDE<span>1918</span></a></h1>
-    <nav aria-label="主导航">
-      <a class="current" href="#works">作品集</a>
-      <a aria-label="GitHub" href="https://github.com/redtidev1918" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      <div class="dropdown">
-        <button data-bs-toggle="dropdown" aria-expanded="false" aria-label="切换播放线路"><svg class="icon" aria-hidden="true"><use href="#i-globe2"/></svg> 切换线路 <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="dropdown-menu dropdown-menu-end">
-          <a class="dropdown-item" href="https://redtidev1918.github.io/UE-Demos/">GitHub 主站</a>
-          <a class="dropdown-item" href="https://ue-demos.redtidev1918.workers.dev/">Cloudflare 备用站</a>
-        </div>
-      </div>
-    </nav>
-  </div>
+<body id="top">
+<header class="shell top">
+  <a href="./" class="wordmark" aria-label="Redtide1918 作品集首页">Redtide1918</a>
+  <nav aria-label="站点导航">
+    <a href="#works">作品</a>
+    <a href="https://github.com/redtidev1918">GitHub</a>
+    <a id="route-link" href="https://ue-demos.redtidev1918.workers.dev/">备用线路</a>
+  </nav>
 </header>
-<main>
-  <section id="featured" class="carousel slide carousel-fade" aria-label="精选作品" data-bs-interval="false">
-    <div class="carousel-inner">
-      <article class="carousel-item active">
-        <img class="scene" src="Windborne-poster.jpg?v=host-flight" alt="" fetchpriority="high">
-        <div class="bounds intro">
-          <div class="eyebrow">精选作品 <span></span> 双人飞行</div>
-          <h2>Windborne</h2>
-          <p>骑上扫帚，与同伴穿过花田，掠过水面，降落在屋顶。</p>
-          <div class="action">
-            <button class="watch" data-watch="1"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg>播放演示</button>
-            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 04:43</span>
-          </div>
-        </div>
-      </article>
-      <article class="carousel-item">
-        <img class="scene" src="media/hex-winter.jpg" alt="" >
-        <div class="bounds intro">
-          <div class="eyebrow">精选作品 <span></span> 策略建造</div>
-          <h2>HexKingdom</h2>
-          <p>铺路建村，架起箭塔，守住六边形王国的第一个冬天。</p>
-          <div class="action">
-            <button class="watch" data-watch="0"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg>播放演示</button>
-            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 04:43</span>
-          </div>
-        </div>
-      </article>
-      <article class="carousel-item">
-        <img class="scene" src="RingCraft-poster.jpg" alt="" >
-        <div class="bounds intro">
-          <div class="eyebrow">精选作品 <span></span> 第一人称拳击</div>
-          <h2>RingCraft</h2>
-          <p>走上拳台，在真人对局中格挡来拳，寻找反击的时机。</p>
-          <div class="action">
-            <button class="watch" data-watch="2"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg>播放演示</button>
-            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 00:26</span>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="bounds slide-tools">
-      <div class="carousel-indicators">
-        <button class="active" data-bs-target="#featured" data-bs-slide-to="0" aria-current="true" aria-label="Windborne"></button>
-        <button data-bs-target="#featured" data-bs-slide-to="1" aria-label="HexKingdom"></button>
-        <button data-bs-target="#featured" data-bs-slide-to="2" aria-label="RingCraft"></button>
+<main class="shell pico">
+  <header id="featured" class="intro">
+    <p class="eyebrow">UNREAL ENGINE · GAMEPLAY</p>
+    <h1>UE 游戏作品集</h1>
+    <p class="lede">三个个人项目，均为 UE 实机录屏。</p>
+  </header>
+  <section id="works" class="projects" aria-label="项目演示">
+    <article id="hexkingdom" class="project">
+      <img class="cover" src="media/hex-winter.jpg" alt="雪地中的六边形村庄、道路和箭塔" width="1280" height="720" fetchpriority="high">
+      <div class="content">
+        <p class="meta">01 / 策略建造</p>
+        <h2>HexKingdom</h2>
+        <p class="description">从放下主楼、铺路建村，到架起箭塔守过第一个冬天。</p>
+        <div class="actions"><button class="watch" data-watch="hex"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>播放试玩 <time datetime="PT4M43S">4:43</time></button></div>
       </div>
-      <div class="arrows">
-        <button data-bs-target="#featured" data-bs-slide="prev" aria-label="上一个作品"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-        <button data-bs-target="#featured" data-bs-slide="next" aria-label="下一个作品"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      <details><summary>技术拆解 · 建造用料</summary><p>村民接单时先预留建材。即使木头还在仓里，铺路也不能花掉已经预留的那一份。</p></details>
+    </article>
+    <article id="windborne" class="project">
+      <img class="cover" src="Windborne-poster.jpg?v=host-flight" alt="骑手乘扫帚飞过花田" width="1280" height="720" loading="lazy">
+      <div class="content">
+        <p class="meta">02 / 双人飞行</p>
+        <h2>Windborne</h2>
+        <p class="description">从房主视角看双骑手飞过花田、掠过水面，再降落在屋顶。</p>
+        <div class="actions"><button class="watch" data-watch="wind"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>播放房主视角 <time datetime="PT4M43S">4:43</time></button></div>
       </div>
-    </div>
+      <details><summary>技术拆解 · 飞行同步</summary><p>客户端先响应自己的飞行输入。收到服务器校正后，再从校正位置重放还没确认的输入。这段实录展示的是飞行效果，没有测量网络延迟。</p></details>
+    </article>
+    <article id="ringcraft" class="project">
+      <img class="cover" src="RingCraft-poster.jpg" alt="拳台上的第一人称对局画面" width="1280" height="720" loading="lazy">
+      <div class="content">
+        <p class="meta">03 / 第一人称拳击</p>
+        <h2>RingCraft</h2>
+        <p class="description">26 秒对局精华，能看到格挡、命中和挥空的区别。</p>
+        <div class="actions"><button class="watch" data-watch="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg>播放精华 <time datetime="PT26S">0:26</time></button><button class="more" data-watch="ring-full">完整版 2:36</button></div>
+      </div>
+      <details><summary>技术拆解 · 命中判定</summary><p>只在出拳动画的有效时段内扫掠拳套路径。同一拳一旦判定接触，就不会在下一帧重复结算。<a href="https://github.com/redtidev1918/RingCraft">查看 RingCraft 源码</a></p></details>
+    </article>
   </section>
-  <section id="works" class="bounds">
-    <div class="section-head">
-      <h2>全部作品 <small>03</small></h2>
-      <div class="views" role="group" aria-label="排列方式">
-        <button aria-label="网格视图" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid-fill"/></svg></button>
-        <button aria-label="列表视图" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list-ul"/></svg></button>
-      </div>
-    </div>
-    <div class="projects">
-      <article id="hexkingdom" class="project">
-        <button class="play cover" data-watch="0" aria-label="播放 HexKingdom 完整试玩">
-          <img src="media/hex-winter.jpg" alt="">
-          <span class="duration">04:43</span>
-          <span class="start"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
-        </button>
-        <div class="details">
-          <h3>HexKingdom</h3>
-          <div class="info">策略建造<span>·</span>完整试玩</div>
-
-        </div>
-      </article>
-      <article id="windborne" class="project">
-        <button class="play cover" data-watch="1" aria-label="播放 Windborne 房主视角">
-          <img src="Windborne-poster.jpg?v=host-flight" alt="">
-          <span class="duration">04:43</span>
-          <span class="start"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
-        </button>
-        <div class="details">
-          <h3>Windborne</h3>
-          <div class="info">双人飞行<span>·</span>房主视角</div>
-
-        </div>
-      </article>
-      <article id="ringcraft" class="project">
-        <button class="play cover" data-watch="2" aria-label="播放 RingCraft 对局精华">
-          <img src="RingCraft-poster.jpg" alt="">
-          <span class="duration">00:26</span>
-          <span class="start"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
-        </button>
-        <div class="details">
-          <h3>RingCraft</h3>
-          <div class="info">第一人称拳击<span>·</span>对局精华</div>
-          <button class="play full" data-watch="3" aria-label="播放 RingCraft 完整版">完整版 02:36 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
-        </div>
-      </article>
-    </div>
-  </section>
+  <noscript><p>播放器需要 JavaScript。也可以直接下载原视频：<a href="HexKingdom.mp4?v=first-winter">HexKingdom</a>、<a href="Windborne-full.mp4">Windborne</a>、<a href="RingCraft-highlight.mp4">RingCraft 精华</a>、<a href="RingCraft.mp4">RingCraft 完整版</a>。</p></noscript>
 </main>
-<footer class="bounds"><span>© Redtide1918 · Unreal Engine 游戏作品集</span><a href="#top" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></footer>
-<div id="screen" class="modal" tabindex="-1" aria-labelledby="film-title" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="film-title"></h2>
-        <a class="alternate">切换线路 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
-      </div>
-      <div class="modal-body p-0">
-          <div class="player" data-title="HexKingdom · 完整试玩" data-project="hexkingdom" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="media/hex-winter.jpg" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" data-mp4="HexKingdom.mp4?v=first-winter" data-playlist="media/abr-v1/hex/index.m3u8"></video>
-          </div>
-          <div class="player" data-title="Windborne · 房主视角" data-project="windborne" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-mp4="Windborne-full.mp4" data-playlist="media/abr-v1/windborne/index.m3u8"></video>
-          </div>
-          <div class="player" data-title="RingCraft · 对局精华" data-project="ringcraft" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-playlist="media/abr-v1/highlight/index.m3u8"></video>
-          </div>
-          <div class="player" data-title="RingCraft · 完整对局" data-project="ringcraft" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 真人试玩全程" data-mp4="RingCraft.mp4" data-playlist="media/abr-v1/full/index.m3u8"></video>
-          </div>
-      </div>
-    </div>
-  </div>
-</div>
+<footer class="shell foot">
+  <span>Redtide1918 · Unreal Engine 作品集</span>
+  <nav aria-label="播放线路"><a href="https://redtidev1918.github.io/UE-Demos/">GitHub 主站</a><a href="https://ue-demos.redtidev1918.workers.dev/">Cloudflare 备用站</a></nav>
+</footer>
+<dialog id="screen" aria-labelledby="film-title">
+  <div class="screen-head"><h2 id="film-title"></h2><div class="screen-controls"><a id="alternate">切换线路</a><button type="button" class="close" aria-label="关闭播放" autofocus>×</button></div></div>
+  <div id="film"></div>
+  <p id="hint" role="status" hidden></p>
+</dialog>
 <script>
-  document.querySelector('#bootstrap-js').addEventListener('load', () => {
-    const featured = document.querySelector('#featured');
-    bootstrap.Carousel.getOrCreateInstance(featured);
-    const views = document.querySelectorAll('.views button');
-    views.forEach((button, index) => button.addEventListener('click', () => {
-      document.querySelector('.projects').classList.toggle('list', index === 1);
-      views.forEach(view => view.setAttribute('aria-pressed', view === button));
-    }));
-
-    const screen = document.querySelector('#screen');
-    const modal = bootstrap.Modal.getOrCreateInstance(screen);
-    const players = screen.querySelectorAll('.player');
-    const mirror = [...document.querySelectorAll('.dropdown-item')].find(a => a.host !== location.host);
-    for (const button of document.querySelectorAll('[data-watch]')) {
-      button.addEventListener('click', () => {
-        const wrap = players[button.dataset.watch];
-        const video = wrap.querySelector('video');
-        const {playlist, mp4} = video.dataset;
-        screen.querySelector('#film-title').textContent = wrap.dataset.title;
-        screen.querySelector('.alternate').href = mirror.href + '#' + wrap.dataset.project;
-        wrap.hidden = false;
-        modal.show(button);
-
-        // A visitor may click before the larger Video.js bundle has arrived.
-        if (!window.videojs) {
-          const original = video.cloneNode(true);
-          video.controls = true;
-          video.src = video.canPlayType('application/vnd.apple.mpegurl') ? playlist : mp4;
-          video.play().catch(() => {}); // Native controls remain available.
-          screen.addEventListener('hidden.bs.modal', () => {
-            wrap.dataset.position = video.currentTime;
-            video.pause();
-            video.removeAttribute('src');
-            video.load();
-            video.replaceWith(original);
-            wrap.hidden = true;
-            button.focus({preventScroll: true});
-          }, {once: true});
-          return;
-        }
-        const player = videojs(video, {
-          restoreEl: true, controls: true, autoplay: true, language: 'zh-CN',
-          html5: {vhs: {enableLowInitialPlaylist: true, useNetworkInformationApi: false}},
-          sources: [
-            {src: playlist, type: 'application/x-mpegURL'},
-            {src: mp4, type: 'video/mp4'}
-          ]
-        });
-        if (wrap.dataset.position) {
-          player.one('loadedmetadata', () => player.currentTime(Number(wrap.dataset.position)));
-        }
-        screen.addEventListener('hidden.bs.modal', () => {
-          wrap.dataset.position = player.ended() ? 0 : player.currentTime();
-          player.dispose();
-          wrap.hidden = true;
-          button.focus({preventScroll: true});
-        }, {once: true});
+(() => {
+  const main = 'https://redtidev1918.github.io/UE-Demos/';
+  const mirror = 'https://ue-demos.redtidev1918.workers.dev/';
+  const onMirror = location.hostname === new URL(mirror).hostname;
+  const otherHost = onMirror ? main : mirror;
+  const routeLink = document.querySelector('#route-link');
+  routeLink.href = otherHost;
+  if (onMirror) routeLink.textContent = '主站线路';
+  const films = {
+    hex: ['HexKingdom · 完整试玩', 'hexkingdom', 'media/hex-winter.jpg', 'hex', 'HexKingdom.mp4?v=first-winter'],
+    wind: ['Windborne · 房主视角', 'windborne', 'Windborne-poster.jpg?v=host-flight', 'windborne', 'Windborne-full.mp4'],
+    ring: ['RingCraft · 对局精华', 'ringcraft', 'RingCraft-poster.jpg', 'highlight', 'RingCraft-highlight.mp4'],
+    'ring-full': ['RingCraft · 完整对局', 'ringcraft', 'RingCraft-poster.jpg', 'full', 'RingCraft.mp4']
+  };
+  const dialog = document.querySelector('#screen');
+  const film = document.querySelector('#film');
+  const title = document.querySelector('#film-title');
+  const hint = document.querySelector('#hint');
+  const alternate = document.querySelector('#alternate');
+  const positions = new Map();
+  let assets, session;
+  function say(text) { hint.textContent = text; hint.hidden = !text; }
+  function loadPlayer() {
+    if (assets) return assets;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'vendor/videojs/video-js.min.css';
+    function script(src) {
+      return new Promise((resolve, reject) => {
+        const node = document.createElement('script');
+        node.src = src;
+        node.onload = resolve;
+        node.onerror = () => { node.remove(); reject(new Error('播放器加载失败')); };
+        document.head.append(node);
       });
     }
-  });
+    assets = Promise.all([
+      new Promise((resolve, reject) => { css.onload = resolve; css.onerror = reject; document.head.append(css); }),
+      window.videojs ? Promise.resolve() : script('vendor/videojs/video.min.js')
+    ]).then(() => script('vendor/videojs/zh-CN.js').catch(() => {}))
+      .catch(error => { css.remove(); assets = undefined; throw error; });
+    return assets;
+  }
+  function cleanup() {
+    if (!session) return;
+    const {key, button, video, player} = session;
+    session = undefined;
+    const t = player ? player.currentTime() : video.currentTime;
+    const ended = player ? player.ended() : video.ended;
+    if (ended) positions.delete(key);
+    else if (Number.isFinite(t) && t > 0) positions.set(key, t);
+    if (player) player.dispose();
+    else { video.pause(); video.removeAttribute('src'); video.load(); }
+    film.replaceChildren();
+    button.focus({preventScroll:true});
+  }
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', cleanup);
 
+  document.querySelectorAll('[data-watch]').forEach(button => button.addEventListener('click', async () => {
+    if (session || dialog.open) return;
+    const key = button.dataset.watch;
+    const [label, anchor, poster, stream, mp4] = films[key];
+    const playlist = 'media/abr-v1/' + stream + '/index.m3u8';
+    const video = document.createElement('video');
+    video.playsInline = true;
+    video.preload = 'none';
+    video.poster = poster;
+    video.setAttribute('aria-label', label);
+    film.append(video);
+    const current = {key, button, video};
+    session = current;
+    title.textContent = label;
+    alternate.href = otherHost + '#' + anchor;
+    say('正在加载视频…');
+    dialog.showModal();
+    const active = () => dialog.open && session === current;
+    const play = el => {
+      try {
+        const attempt = el.play();
+        if (attempt) attempt.catch(error => {
+          if (active() && error.name === 'NotAllowedError') say('请点播放器内的播放按钮。');
+        });
+      } catch (_) { if (active()) say('请点播放器内的播放按钮。'); }
+    };
+    const fail = () => { if (active()) say('暂时无法播放，请试试另一条线路。'); };
+    const resume = el => {
+      if (!positions.has(key)) return;
+      const t = positions.get(key);
+      if (typeof el.currentTime === 'function') el.currentTime(t);
+      else if (Number.isFinite(el.duration) && t < el.duration) el.currentTime = t;
+    };
+
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.controls = true;
+      video.addEventListener('playing', () => active() && say(''));
+      video.addEventListener('loadedmetadata', () => resume(video), {once:true});
+      video.addEventListener('error', () => {
+        if (!active()) return;
+        if (video.src === new URL(mp4, location.href).href) { fail(); return; }
+        video.src = mp4;
+        play(video);
+      });
+      video.src = playlist;
+      play(video);
+      return;
+    }
+    try {
+      await loadPlayer();
+      if (!active()) return;
+      video.className = 'video-js vjs-big-play-centered';
+      const player = window.videojs(video, {
+        controls:true, language:'zh-CN',
+        html5:{vhs:{enableLowInitialPlaylist:true,useNetworkInformationApi:false}}
+      });
+      current.player = player;
+      let usedFallback = false;
+      player.on('playing', () => active() && say(''));
+      player.one('loadedmetadata', () => resume(player));
+      player.on('error', () => {
+        if (!active()) return;
+        if (usedFallback) { fail(); return; }
+        usedFallback = true;
+        player.src({src:mp4,type:'video/mp4'});
+        play(player);
+      });
+      player.src({src:playlist,type:'application/x-mpegURL'});
+      play(player);
+    } catch (_) {
+      if (!active()) return;
+      video.controls = true;
+      video.addEventListener('playing', () => active() && say(''));
+      video.addEventListener('loadedmetadata', () => resume(video), {once:true});
+      video.addEventListener('error', fail);
+      video.src = mp4;
+      play(video);
+    }
+  }));
+})();
 </script>
 </body>
 </html>
