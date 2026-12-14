@@ -26,8 +26,9 @@ def check(browser, mode):
     assert not any(path.endswith((".ts", ".m3u8", ".mp4")) for path in requests)
     assert page.locator("video").count() == 4
     for i in range(4):
-        button = page.locator(".play").nth(i)
-        video = page.locator("video").nth(i).element_handle()
+        page.locator(".tile").nth([1, 0, 2, 2][i]).click()
+        button = page.locator(".full" if i == 3 else ".play")
+        video = page.locator(".player video").nth(i).element_handle()
         stream = video.evaluate("v => new URL('.', new URL(v.dataset.playlist, document.baseURI)).pathname")
         start = len(requests)
         button.click()
@@ -45,11 +46,13 @@ def check(browser, mode):
         assert not errors, errors
         page.keyboard.press("Escape")
         page.locator("#screen").wait_for(state="hidden")
-        assert page.evaluate("videojs.getAllPlayers().length") == 0
+        # Native dialog close events run after the dialog becomes hidden.
+        page.wait_for_function("videojs.getAllPlayers().length === 0", timeout=3000)
         print(mode, i, "OK", flush=True)
+    page.locator("#hexkingdom").click()
     page.locator(".play").first.click()
     page.wait_for_function('''() => {
-        const video = document.querySelector("video");
+        const video = document.querySelector(".player video");
         return !video.paused && !video.seeking && video.currentTime >= video.duration / 2;
     }''')
     assert page.evaluate("videojs.getAllPlayers().length") == 1

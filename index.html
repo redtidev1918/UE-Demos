@@ -1,246 +1,282 @@
 <!doctype html>
-<html lang="zh-CN" data-bs-theme="dark">
+<html lang="zh-CN" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Redtide1918 · Unreal Engine 游戏作品集</title>
-<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="vendor/videojs/video-js.min.css">
-<link rel="stylesheet" href="media/portfolio.css">
-<script id="bootstrap-js" defer src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
-<script defer src="vendor/videojs/video.min.js"></script>
-<script defer src="vendor/videojs/zh-CN.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Redtide1918 · Unreal Engine 游戏作品集</title>
+  <link rel="stylesheet" href="vendor/pico/pico.conditional.blue.min.css">
+  <link rel="stylesheet" href="vendor/videojs/video-js.min.css">
+  <link rel="stylesheet" href="media/portfolio.css?v=reel1">
+  <script defer src="vendor/videojs/video.min.js"></script>
+  <script defer src="vendor/videojs/zh-CN.js"></script>
 </head>
 <body>
 <!-- Bootstrap Icons 1.13.2, MIT license in vendor/bootstrap-icons/LICENSE -->
-<svg xmlns="http://www.w3.org/2000/svg" class="d-none" aria-hidden="true"><symbol id="i-play-fill" viewBox="0 0 16 16">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="i-play-fill" viewBox="0 0 16 16">
   <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/>
-</symbol><symbol id="i-clock" viewBox="0 0 16 16">
-  <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
-  <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
-</symbol><symbol id="i-arrow-up-right" viewBox="0 0 16 16">
+</symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/>
-</symbol><symbol id="i-github" viewBox="0 0 16 16">
-  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-</symbol><symbol id="i-globe2" viewBox="0 0 16 16">
+</symbol>
+<symbol id="i-globe2" viewBox="0 0 16 16">
   <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855q-.215.403-.395.872c.705.157 1.472.257 2.282.287zM4.249 3.539q.214-.577.481-1.078a7 7 0 0 1 .597-.933A7 7 0 0 0 3.051 3.05q.544.277 1.198.49zM3.509 7.5c.036-1.07.188-2.087.436-3.008a9 9 0 0 1-1.565-.667A6.96 6.96 0 0 0 1.018 7.5zm1.4-2.741a12.3 12.3 0 0 0-.4 2.741H7.5V5.091c-.91-.03-1.783-.145-2.591-.332M8.5 5.09V7.5h2.99a12.3 12.3 0 0 0-.399-2.741c-.808.187-1.681.301-2.591.332zM4.51 8.5c.035.987.176 1.914.399 2.741A13.6 13.6 0 0 1 7.5 10.91V8.5zm3.99 0v2.409c.91.03 1.783.145 2.591.332.223-.827.364-1.754.4-2.741zm-3.282 3.696q.18.469.395.872c.552 1.035 1.218 1.65 1.887 1.855V11.91c-.81.03-1.577.13-2.282.287zm.11 2.276a7 7 0 0 1-.598-.933 9 9 0 0 1-.481-1.079 8.4 8.4 0 0 0-1.198.49 7 7 0 0 0 2.276 1.522zm-1.383-2.964A13.4 13.4 0 0 1 3.508 8.5h-2.49a6.96 6.96 0 0 0 1.362 3.675c.47-.258.995-.482 1.565-.667m6.728 2.964a7 7 0 0 0 2.275-1.521 8.4 8.4 0 0 0-1.197-.49 9 9 0 0 1-.481 1.078 7 7 0 0 1-.597.933M8.5 11.909v3.014c.67-.204 1.335-.82 1.887-1.855q.216-.403.395-.872A12.6 12.6 0 0 0 8.5 11.91zm3.555-.401c.57.185 1.095.409 1.565.667A6.96 6.96 0 0 0 14.982 8.5h-2.49a13.4 13.4 0 0 1-.437 3.008M14.982 7.5a6.96 6.96 0 0 0-1.362-3.675c-.47.258-.995.482-1.565.667.248.92.4 1.938.437 3.008zM11.27 2.461q.266.502.482 1.078a8.4 8.4 0 0 0 1.196-.49 7 7 0 0 0-2.275-1.52c.218.283.418.597.597.932m-.488 1.343a8 8 0 0 0-.395-.872C9.835 1.897 9.17 1.282 8.5 1.077V4.09c.81-.03 1.577-.13 2.282-.287z"/>
-</symbol><symbol id="i-chevron-down" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
-</symbol><symbol id="i-arrow-left" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
-</symbol><symbol id="i-arrow-right" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
-</symbol><symbol id="i-grid-fill" viewBox="0 0 16 16">
-  <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z"/>
-</symbol><symbol id="i-list-ul" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m-3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2m0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>
-</symbol><symbol id="i-arrow-up" viewBox="0 0 16 16">
-  <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5"/>
-</symbol></svg>
-<header>
-  <div class="bounds top">
-    <h1><a href="./" class="brand" aria-label="Redtide1918 游戏作品集"><span class="mark" aria-hidden="true"></span>REDTIDE<span>1918</span></a></h1>
+</symbol>
+</svg>
+<div class="pico">
+  <header>
     <nav aria-label="主导航">
-      <a class="current" href="#works">作品集</a>
-      <a aria-label="GitHub" href="https://github.com/redtidev1918" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-      <div class="dropdown">
-        <button data-bs-toggle="dropdown" aria-expanded="false" aria-label="切换播放线路"><svg class="icon" aria-hidden="true"><use href="#i-globe2"/></svg> 切换线路 <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="dropdown-menu dropdown-menu-end">
-          <a class="dropdown-item" href="https://redtidev1918.github.io/UE-Demos/">GitHub 主站</a>
-          <a class="dropdown-item" href="https://ue-demos.redtidev1918.workers.dev/">Cloudflare 备用站</a>
-        </div>
-      </div>
+      <a class="brand" href="./"><span aria-hidden="true"></span>REDTIDE1918</a><span class="role">UE 游戏开发作品集</span>
+      <ul>
+        <li><a href="https://github.com/redtidev1918" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+        <li>
+          <details class="dropdown">
+            <summary><svg aria-hidden="true"><use href="#i-globe2"/></svg>切换线路</summary>
+            <ul dir="rtl">
+              <li><a href="https://redtidev1918.github.io/UE-Demos/">GitHub 主站</a></li>
+              <li><a href="https://ue-demos.redtidev1918.workers.dev/">Cloudflare 备用站</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
     </nav>
-  </div>
-</header>
+  </header>
+
+</div>
 <main>
-  <section id="featured" class="carousel slide carousel-fade" aria-label="精选作品" data-bs-interval="false">
-    <div class="carousel-inner">
-      <article class="carousel-item active">
-        <img class="scene" src="Windborne-poster.jpg?v=host-flight" alt="" fetchpriority="high">
-        <div class="bounds intro">
-          <div class="eyebrow">精选作品 <span></span> 双人飞行</div>
-          <h2>Windborne</h2>
-          <p>骑上扫帚，与同伴穿过花田，掠过水面，降落在屋顶。</p>
-          <div class="action">
-            <button class="watch" data-watch="1"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg>播放演示</button>
-            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 04:43</span>
-          </div>
-        </div>
-      </article>
-      <article class="carousel-item">
-        <img class="scene" src="media/hex-winter.jpg" alt="" >
-        <div class="bounds intro">
-          <div class="eyebrow">精选作品 <span></span> 策略建造</div>
-          <h2>HexKingdom</h2>
-          <p>铺路建村，架起箭塔，守住六边形王国的第一个冬天。</p>
-          <div class="action">
-            <button class="watch" data-watch="0"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg>播放演示</button>
-            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 04:43</span>
-          </div>
-        </div>
-      </article>
-      <article class="carousel-item">
-        <img class="scene" src="RingCraft-poster.jpg" alt="" >
-        <div class="bounds intro">
-          <div class="eyebrow">精选作品 <span></span> 第一人称拳击</div>
-          <h2>RingCraft</h2>
-          <p>走上拳台，在真人对局中格挡来拳，寻找反击的时机。</p>
-          <div class="action">
-            <button class="watch" data-watch="2"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg>播放演示</button>
-            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> 00:26</span>
-          </div>
-        </div>
-      </article>
+  <section id="stage" aria-label="当前作品">
+    <div id="scene"><img src="media/wind.webp" fetchpriority="high" alt=""><canvas hidden></canvas></div>
+    <div id="intro" aria-live="polite">
+      <div class="kicker">UNREAL ENGINE <i></i> <span id="genre">双人飞行</span></div>
+      <h1>Windborne</h1>
+      <p id="description">双人骑帚穿越花海，沿峡谷俯冲，贴着水面加速。</p>
+      <div class="actions">
+        <button class="play" data-watch="1"><svg aria-hidden="true"><use href="#i-play-fill"/></svg><span>播放实机</span> <time>04:43</time></button>
+        <button id="inspect" aria-expanded="false" aria-controls="chapters">技术看点 <span>＋</span></button>
+      </div>
+      <div id="chapters" hidden></div>
     </div>
-    <div class="bounds slide-tools">
-      <div class="carousel-indicators">
-        <button class="active" data-bs-target="#featured" data-bs-slide-to="0" aria-current="true" aria-label="Windborne"></button>
-        <button data-bs-target="#featured" data-bs-slide-to="1" aria-label="HexKingdom"></button>
-        <button data-bs-target="#featured" data-bs-slide-to="2" aria-label="RingCraft"></button>
-      </div>
-      <div class="arrows">
-        <button data-bs-target="#featured" data-bs-slide="prev" aria-label="上一个作品"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-        <button data-bs-target="#featured" data-bs-slide="next" aria-label="下一个作品"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
-      </div>
+    <div id="step"><span id="num">01</span> / 03
+      <button aria-label="上一部">←</button><button aria-label="下一部">→</button>
     </div>
   </section>
-  <section id="works" class="bounds">
-    <div class="section-head">
-      <h2>全部作品 <small>03</small></h2>
-      <div class="views" role="group" aria-label="排列方式">
-        <button aria-label="网格视图" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid-fill"/></svg></button>
-        <button aria-label="列表视图" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list-ul"/></svg></button>
-      </div>
-    </div>
-    <div class="projects">
-      <article id="hexkingdom" class="project">
-        <button class="play cover" data-watch="0" aria-label="播放 HexKingdom 完整试玩">
-          <img src="media/hex-winter.jpg" alt="">
-          <span class="duration">04:43</span>
-          <span class="start"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
-        </button>
-        <div class="details">
-          <h3>HexKingdom</h3>
-          <div class="info">策略建造<span>·</span>完整试玩</div>
-
-        </div>
-      </article>
-      <article id="windborne" class="project">
-        <button class="play cover" data-watch="1" aria-label="播放 Windborne 房主视角">
-          <img src="Windborne-poster.jpg?v=host-flight" alt="">
-          <span class="duration">04:43</span>
-          <span class="start"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
-        </button>
-        <div class="details">
-          <h3>Windborne</h3>
-          <div class="info">双人飞行<span>·</span>房主视角</div>
-
-        </div>
-      </article>
-      <article id="ringcraft" class="project">
-        <button class="play cover" data-watch="2" aria-label="播放 RingCraft 对局精华">
-          <img src="RingCraft-poster.jpg" alt="">
-          <span class="duration">00:26</span>
-          <span class="start"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
-        </button>
-        <div class="details">
-          <h3>RingCraft</h3>
-          <div class="info">第一人称拳击<span>·</span>对局精华</div>
-          <button class="play full" data-watch="3" aria-label="播放 RingCraft 完整版">完整版 02:36 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
-        </div>
-      </article>
+  <section id="library" aria-label="全部作品">
+    <h2>精选作品 <small>SELECTED WORKS</small></h2>
+    <div id="tiles">
+      <button id="windborne" class="tile" aria-pressed="true">
+        <span class="art"><img src="media/water.webp" alt=""><time>04:43</time></span>
+        <strong>Windborne</strong><span>双人跟飞 · 掠水反馈</span>
+      </button>
+      <button id="hexkingdom" class="tile" aria-pressed="false">
+        <span class="art"><img src="media/hex.webp" alt=""><time>04:43</time></span>
+        <strong>HexKingdom</strong><span>六边格建造 · 季节变化</span>
+      </button>
+      <button id="ringcraft" class="tile" aria-pressed="false">
+        <span class="art"><img src="media/ring.webp" alt=""><time>00:26</time></span>
+        <strong>RingCraft</strong><span>拳击攻防 · 击倒反馈</span>
+      </button>
     </div>
   </section>
 </main>
-<footer class="bounds"><span>© Redtide1918 · Unreal Engine 游戏作品集</span><a href="#top" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></footer>
-<div id="screen" class="modal" tabindex="-1" aria-labelledby="film-title" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="film-title"></h2>
-        <a class="alternate">切换线路 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
-      </div>
-      <div class="modal-body p-0">
-          <div class="player" data-title="HexKingdom · 完整试玩" data-project="hexkingdom" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="media/hex-winter.jpg" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" data-mp4="HexKingdom.mp4?v=first-winter" data-playlist="media/abr-v1/hex/index.m3u8"></video>
-          </div>
-          <div class="player" data-title="Windborne · 房主视角" data-project="windborne" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-mp4="Windborne-full.mp4" data-playlist="media/abr-v1/windborne/index.m3u8"></video>
-          </div>
-          <div class="player" data-title="RingCraft · 对局精华" data-project="ringcraft" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-playlist="media/abr-v1/highlight/index.m3u8"></video>
-          </div>
-          <div class="player" data-title="RingCraft · 完整对局" data-project="ringcraft" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 真人试玩全程" data-mp4="RingCraft.mp4" data-playlist="media/abr-v1/full/index.m3u8"></video>
-          </div>
-      </div>
-    </div>
+<!-- Keep Pico scoped to the gallery so its button rules do not affect Video.js. -->
+<dialog id="screen" aria-labelledby="film-title">
+  <header>
+    <h2 id="film-title"></h2>
+
+    <a class="alternate">切换线路 ↗</a>
+    <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+  </header>
+
+  <div class="player" data-title="HexKingdom · 完整试玩" data-project="hexkingdom" hidden>
+    <video class="video-js vjs-big-play-centered" playsinline preload="none" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" data-mp4="HexKingdom.mp4?v=first-winter" data-playlist="media/abr-v1/hex/index.m3u8"></video>
   </div>
-</div>
+  <div class="player" data-title="Windborne · 房主视角" data-project="windborne" hidden>
+    <video class="video-js vjs-big-play-centered" playsinline preload="none" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-mp4="Windborne-full.mp4" data-playlist="media/abr-v1/windborne/index.m3u8"></video>
+  </div>
+  <div class="player" data-title="RingCraft · 对局精华" data-project="ringcraft" hidden>
+    <video class="video-js vjs-big-play-centered" playsinline preload="none" aria-label="RingCraft 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-playlist="media/abr-v1/highlight/index.m3u8"></video>
+  </div>
+  <div class="player" data-title="RingCraft · 完整对局" data-project="ringcraft" hidden>
+    <video class="video-js vjs-big-play-centered" playsinline preload="none" aria-label="RingCraft 真人试玩全程" data-mp4="RingCraft.mp4" data-playlist="media/abr-v1/full/index.m3u8"></video>
+  </div>
+</dialog>
 <script>
-  document.querySelector('#bootstrap-js').addEventListener('load', () => {
-    const featured = document.querySelector('#featured');
-    bootstrap.Carousel.getOrCreateInstance(featured);
-    const views = document.querySelectorAll('.views button');
-    views.forEach((button, index) => button.addEventListener('click', () => {
-      document.querySelector('.projects').classList.toggle('list', index === 1);
-      views.forEach(view => view.setAttribute('aria-pressed', view === button));
-    }));
+  const menu = document.querySelector('details.dropdown');
+  const mirror = [...menu.querySelectorAll('a')].find(link => link.host !== location.host);
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
 
-    const screen = document.querySelector('#screen');
-    const modal = bootstrap.Modal.getOrCreateInstance(screen);
-    const players = screen.querySelectorAll('.player');
-    const mirror = [...document.querySelectorAll('.dropdown-item')].find(a => a.host !== location.host);
-    for (const button of document.querySelectorAll('[data-watch]')) {
-      button.addEventListener('click', () => {
-        const wrap = players[button.dataset.watch];
-        const video = wrap.querySelector('video');
-        const {playlist, mp4} = video.dataset;
-        screen.querySelector('#film-title').textContent = wrap.dataset.title;
-        screen.querySelector('.alternate').href = mirror.href + '#' + wrap.dataset.project;
-        wrap.hidden = false;
-        modal.show(button);
+  const modal = document.querySelector('#screen');
+  const players = modal.querySelectorAll('.player');
 
-        // A visitor may click before the larger Video.js bundle has arrived.
-        if (!window.videojs) {
-          const original = video.cloneNode(true);
-          video.controls = true;
-          video.src = video.canPlayType('application/vnd.apple.mpegurl') ? playlist : mp4;
-          video.play().catch(() => {}); // Native controls remain available.
-          screen.addEventListener('hidden.bs.modal', () => {
-            wrap.dataset.position = video.currentTime;
-            video.pause();
-            video.removeAttribute('src');
-            video.load();
-            video.replaceWith(original);
-            wrap.hidden = true;
-            button.focus({preventScroll: true});
-          }, {once: true});
-          return;
-        }
-        const player = videojs(video, {
+  const projects = [
+    {name:'Windborne', key:'wind', watch:1, genre:'双人飞行',
+      text:'双人骑帚穿越花海，沿峡谷俯冲，贴着水面加速。',
+      cues:[[32,'飞行轨迹粒子'],[79,'掠水反馈'],[172,'双人跟飞']]},
+    {name:'HexKingdom', key:'hex', watch:0, genre:'策略建造',
+      text:'在六边格海岛上选址建村，延伸道路，迎接第一个冬天。',
+      cues:[[74,'选址建村'],[144,'道路选格与铺设'],[233,'冬季地貌']]},
+    {name:'RingCraft', key:'ring', watch:2, genre:'第一人称拳击',
+      text:'从第一人称视角观察对手出拳，在格挡与反击之间寻找空隙。',
+      cues:[[0,'近身攻防'],[10,'击倒反馈'],[19,'连续出拳']]}
+  ];
+  const tiles = [...document.querySelectorAll('.tile')];
+  const hero = document.querySelector('#scene img');
+  const play = document.querySelector('.play');
+  const inspect = document.querySelector('#inspect');
+  const chapters = document.querySelector('#chapters');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  const conserve = connection?.saveData || /2g/.test(connection?.effectiveType);
+  let current = 0, transition;
+  const covers = projects.map(({key},i) => {
+    if (!i) return hero;
+    const image = new Image();
+    image.src = 'media/'+key+'.webp';
+    return image;
+  });
+  // Keep the first texture independent of the displayed image.
+  covers[0] = hero.cloneNode();
+  function expand(open) {
+    chapters.hidden = !open;
+    inspect.setAttribute('aria-expanded', open);
+    inspect.querySelector('span').textContent = open ? '−' : '＋';
+  }
+  inspect.onclick = () => expand(chapters.hidden);
+  function select(index) {
+    const project = projects[index];
+    const old = current;
+    current = index;
+    tiles.forEach((tile,i) => tile.setAttribute('aria-pressed', i===index));
+    document.querySelector('h1').textContent = project.name;
+    document.querySelector('#genre').textContent = project.genre;
+    document.querySelector('#description').textContent = project.text;
+    document.querySelector('#num').textContent = '0'+(index+1);
+    play.dataset.watch = project.watch;
+    play.querySelector('span').textContent = index===2 ? '播放精华' : '播放实机';
+    play.querySelector('time').textContent = tiles[index].querySelector('time').textContent;
+    expand(false);
+    chapters.replaceChildren();
+    for (const [time,label] of project.cues) {
+      const button = document.createElement('button');
+      button.textContent = new Date(time*1000).toISOString().slice(14,19)+'  '+label;
+      button.onclick = () => watch(button,project.watch,time);
+      chapters.append(button);
+    }
+    document.querySelector('.full').hidden = index!==2;
+    if (old===index) return;
+    hero.src = covers[index].src;
+    transition?.(covers[old],covers[index],!reduce.matches);
+  }
+  const full = document.createElement('button');
+  full.className = 'full';
+  full.textContent = '完整对局 02:36 ↗';
+  full.onclick = () => watch(full,3);
+  inspect.after(full);
+  function fromHash() {
+    select(Math.max(0,tiles.findIndex(t => '#'+t.id===location.hash)));
+  }
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
+  function choose(i) {
+    select((i+tiles.length)%tiles.length);
+    history.replaceState(null,'','#'+tiles[current].id);
+    if (document.querySelector('#intro').getBoundingClientRect().top<0)
+      window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
+  }
+  document.querySelectorAll('#step button').forEach((b,i)=>b.onclick=()=>choose(current+(i?1:-1)));
+  tiles.forEach((tile,i) => {
+    tile.onclick = () => { stop(); choose(i); };
+    let timer;
+    function stop() {
+      clearTimeout(timer);
+      const preview = tile.querySelector("video");
+      preview?.pause();
+      preview?.remove();
+    }
+    tile.addEventListener('pointerenter', e => {
+      if (e.pointerType!=='mouse' || reduce.matches || conserve) return;
+      timer = setTimeout(() => {
+        const clip = document.createElement('video');
+        clip.muted = clip.loop = clip.playsInline = true;
+        clip.src = 'media/'+projects[i].key+'-preview.mp4';
+        tile.querySelector('.art').prepend(clip);
+        clip.onplaying = () => clip.classList.add('ready');
+        clip.play().catch(stop);
+      },300);
+    });
+    tile.addEventListener('pointerleave',stop);
+    modal.addEventListener('opening',stop);
+  });
+  if (!reduce.matches && !conserve && matchMedia('(hover:hover)').matches) {
+    document.addEventListener('pointermove', () => {
+      import('./media/transition.js').then(module => {
+        transition = module.createTransition(document.querySelector('#scene canvas'));
+      }).catch(()=>{}); // CSS and static covers work without WebGL.
+    }, {once:true});
+  }
+  play.onclick = () => watch(play,Number(play.dataset.watch));
+  function watch(button,index,start) {
+      modal.dispatchEvent(new Event('opening'));
+      const wrap = players[index];
+      const video = wrap.querySelector('video');
+      const {playlist, mp4} = video.dataset;
+      const position = start ?? Number(wrap.dataset.position || 0);
+      modal.querySelector('#film-title').textContent = wrap.dataset.title;
+      modal.querySelector('.alternate').href = mirror.href + '#' + wrap.dataset.project;
+      wrap.hidden = false;
+      modal.showModal();
+
+      // Allow immediate playback even before the deferred Video.js script arrives.
+      let player;
+      if (window.videojs) {
+        player = videojs(video, {
           restoreEl: true, controls: true, autoplay: true, language: 'zh-CN',
+          experimentalSvgIcons: true,
+          playbackRates: [0.5, 1, 1.25, 1.5, 2],
+          controlBar: {
+            children: [
+              'playToggle', 'volumePanel', 'currentTimeDisplay', 'timeDivider',
+              'durationDisplay', 'progressControl', 'customControlSpacer',
+              'playbackRateMenuButton', 'pictureInPictureToggle', 'fullscreenToggle'
+            ]
+          },
           html5: {vhs: {enableLowInitialPlaylist: true, useNetworkInformationApi: false}},
           sources: [
             {src: playlist, type: 'application/x-mpegURL'},
             {src: mp4, type: 'video/mp4'}
           ]
         });
-        if (wrap.dataset.position) {
-          player.one('loadedmetadata', () => player.currentTime(Number(wrap.dataset.position)));
-        }
-        screen.addEventListener('hidden.bs.modal', () => {
-          wrap.dataset.position = player.ended() ? 0 : player.currentTime();
-          player.dispose();
-          wrap.hidden = true;
-          button.focus({preventScroll: true});
-        }, {once: true});
-      });
-    }
-  });
+        if (position) player.one('loadedmetadata', () => player.currentTime(position));
+      } else {
+        video.controls = true;
+        video.src = video.canPlayType('application/vnd.apple.mpegurl') ? playlist : mp4;
+        if (position) video.currentTime = position;
+        video.play().catch(() => {}); // Native controls remain available.
+      }
 
+      modal.addEventListener('close', () => {
+        wrap.dataset.position = video.ended ? 0 : video.currentTime;
+        if (player) {
+          player.dispose();
+        } else {
+          video.pause();
+          video.controls = false;
+          video.removeAttribute('src');
+          video.load();
+        }
+        wrap.hidden = true;
+        button.focus({preventScroll: true});
+      }, {once: true});
+  }
 </script>
 </body>
 </html>
