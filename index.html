@@ -7,11 +7,12 @@
   <title>Redtide1918 · Unreal Engine 游戏作品集</title>
   <link rel="stylesheet" href="vendor/pico/pico.conditional.blue.min.css">
   <link rel="stylesheet" href="vendor/videojs/video-js.min.css">
-  <link rel="stylesheet" href="media/portfolio.css?v=wake1">
+  <link rel="stylesheet" href="media/portfolio.css?v=flow2">
   <script defer src="vendor/videojs/video.min.js"></script>
   <script defer src="vendor/videojs/zh-CN.js"></script>
 </head>
 <body>
+<canvas id="flow" aria-hidden="true"></canvas>
 <!-- Bootstrap Icons 1.13.2, MIT license in vendor/bootstrap-icons/LICENSE -->
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
 <symbol id="i-play-fill" viewBox="0 0 16 16">
@@ -71,7 +72,9 @@
   </section>
   <div id="chapters" role="group" aria-label="技术看点，点击播放对应片段" hidden></div>
   <section id="library" aria-label="全部作品">
-    <h2 id="works">精选作品 <small>SELECTED WORKS</small></h2>
+    <div class="library-head"><h2 id="works">精选作品 <small>SELECTED WORKS</small></h2>
+      <button id="fx" hidden aria-pressed="true" aria-label="全局光效">✦ 光效</button>
+    </div>
     <div id="tiles">
       <button id="windborne" class="tile" aria-pressed="true">
         <span class="art"><img src="media/water.webp" alt=""><time>04:43</time></span>
@@ -178,7 +181,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
   const conserve = connection?.saveData || /2g/.test(connection?.effectiveType);
-  let current = 0, transition;
+  let current = 0, transition, flow;
   const covers = projects.map(({key},i) => {
     if (!i) return hero;
     const image = new Image();
@@ -229,6 +232,7 @@
     const project = projects[index];
     const old = current;
     current = index;
+    document.body.dataset.themeKey = project.key;
     tiles.forEach((tile,i) => tile.setAttribute('aria-pressed', i===index));
     document.querySelector('h1').textContent = project.name;
     document.querySelector('#genre').textContent = project.genre;
@@ -241,6 +245,7 @@
     full.hidden = fullInspect.hidden = index!==2;
     inspect.querySelector('b').textContent = index===2 ? '精华看点' : '技术看点';
     if (old===index) return;
+    flow?.(index);
     hero.src = covers[index].src;
     transition?.(covers[old],covers[index],!reduce.matches);
   }
@@ -295,6 +300,15 @@
     }
   }
   fromHash();
+  if (!reduce.matches && !conserve) {
+    window.addEventListener('load', async () => {
+      if (reduce.matches) return;
+      try {
+        const {installFlow} = await import('./media/flow.js');
+        flow = installFlow(document.querySelector('#flow'),document.querySelector('#fx'),current,reduce);
+      } catch { /* Static portfolio remains available without accelerated graphics. */ }
+    },{once:true});
+  }
   window.addEventListener('hashchange',fromHash);
   function choose(i) {
     select((i+tiles.length)%tiles.length);

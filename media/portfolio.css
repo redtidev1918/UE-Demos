@@ -230,3 +230,41 @@ h2 small{color:#9399a3;font-size:11px}
  #water-demo footer,#water-demo header,#water-demo p{padding:10px 12px}
 }
 @media(max-width:360px){.shortcuts{font-size:12px}}
+
+/* The field lives behind the page. Text, controls and videos stay native. */
+#flow{position:fixed;inset:0;pointer-events:none;visibility:hidden;z-index:-1}
+.flowing #flow{visibility:visible}
+body:has(#flow){isolation:isolate}
+.flowing .pico{background:rgba(5,9,16,.63)}
+.flowing .shortcuts{background:rgba(10,17,29,.79);border-block:1px solid #ffffff19}
+.flowing #scene{
+ mask-image:linear-gradient(to right,transparent,#000 51%),linear-gradient(to bottom,#000 44%,transparent 100%);
+ mask-composite:intersect;
+}
+.flowing #scene:after{background:linear-gradient(90deg,#050812bd,transparent 53%)}
+.flowing #intro,.flowing #library{text-shadow:0 2px 8px #020711}
+.flowing #library{background:linear-gradient(transparent,#050812a6 90%)}
+.library-head{display:flex;align-items:baseline;justify-content:space-between}
+#fx{font-size:13px;padding:8px 12px;background:#080d18cc;color:#aaa;border:1px solid #ffffff38}
+#fx[aria-pressed=true]{color:var(--lime)}
+@media(max-width:700px){
+ .flowing #scene{mask-image:linear-gradient(#000 35%,transparent 100%)}
+ .flowing #scene:after{background:linear-gradient(0deg,#030714cd,transparent 52%)}
+ .flowing #intro{background:linear-gradient(90deg,#03071380,transparent)}
+ .flowing #library{background:#05081296}
+}
+@media(prefers-reduced-motion:no-preference){
+ #screen[open]{animation:enter .32s cubic-bezier(.18,.85,.25,1)}
+ @keyframes enter{from{clip-path:polygon(48% 0,65% 0,52% 100%,35% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+}
+.flowing[data-theme-key="wind"]{--lime:#9affb9}
+.flowing[data-theme-key="hex"]{--lime:#9beaff}
+.flowing[data-theme-key="ring"]{--lime:#ffad79}
+.flowing .play:hover{background:#fff}
+.flowing #intro{background:none}
+.flowing .tile[aria-pressed=true] .art{box-shadow:0 0 23px color-mix(in srgb,var(--lime) 15%,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ .brand span,.play,.tile strong,.kicker,#num,.shortcuts a,.shortcuts button{
+   transition:background-color .4s,color .4s,box-shadow .4s;
+ }
+}
