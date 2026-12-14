@@ -38,7 +38,7 @@ svg{fill:currentColor;width:1em;height:1em}
 .kicker i{width:30px;height:1px;background:currentColor}
 h1{font-size:7.15vw;letter-spacing:-.075em;font-weight:740;line-height:1.1;margin:16px 0}
 #description{font-size:clamp(15px,1.23vw,22px);margin:0 0 32px;line-height:1.75;color:#eef0f4;text-shadow:0 1px 5px #000}
-.actions,#chapters:not([hidden]){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .actions button{height:50px;padding:0 21px;font-size:15px;font-weight:600}
 .play{display:flex;align-items:center;background:var(--lime);color:#12190a;gap:9px}
 .play svg{font-size:24px;margin-left:-5px}
@@ -47,8 +47,17 @@ h1{font-size:7.15vw;letter-spacing:-.075em;font-weight:740;line-height:1.1;margi
 #inspect,.full{background:#171b20df;border:1px solid #ffffff52}
 #inspect span{margin-left:12px}
 #inspect:hover,.full:hover,#chapters button:hover{color:var(--lime)}
-#chapters{margin-top:12px}
-#chapters button{background:#11151b;padding:10px;font-size:14px}
+#chapters:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;padding:0 var(--pad) 24px}
+#chapters button{display:grid;grid-template-columns:auto 1fr;align-content:start;align-items:center;gap:10px 14px;background:#16191d;border-top:2px solid #42474d;padding:18px;text-align:left}
+#chapters button:hover,#chapters button:focus-visible{border-color:var(--lime);background:#1b2024}
+#chapters time{color:var(--lime);font-size:14px;font-weight:650}
+#chapters time::before{content:'▶';margin-right:7px;font-size:11px}
+#chapters span{grid-column:1/-1;color:#c9ced6;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+noscript a{color:var(--lime)}
+@media(max-width:960px){
+ #chapters:not([hidden]){grid-template-columns:1fr;gap:10px}
+ #chapters button{padding:14px;gap:6px 10px}
+}
 #step{position:absolute;bottom:26px;right:var(--pad);color:#ddd;letter-spacing:.03em;gap:10px}
 #num{color:var(--lime)}
 #step button{border:1px solid #fff6;width:42px;height:40px;font:24px Arial;background:#1115}
@@ -166,7 +175,7 @@ h2 small{color:#9399a3;font-size:11px}
  #step{top:12px;bottom:auto;font-size:0;gap:6px}
  #step button{width:38px;height:38px}
  .actions button{height:46px;padding:0 14px;font-size:14px}
- .actions,#chapters:not([hidden]){gap:7px}
+ .actions{gap:7px}
  #inspect span{margin-left:4px}
  .play time{padding-left:6px;margin-left:0}
  #library{padding-top:6px}
@@ -178,6 +187,3 @@ h2 small{color:#9399a3;font-size:11px}
  .art time{font-size:10px;right:5px;bottom:5px}
  h2{font-size:18px;margin-bottom:14px}
 }
-.note{max-width:min(530px,88vw);padding:12px 16px;background:#101419ef;color:#eef0f4;font-size:14px;line-height:1.7;margin:12px 0 0}
-.note b,.note a,noscript a{color:var(--lime)}
-.note a{margin-left:8px}

@@ -7,7 +7,7 @@
   <title>Redtide1918 · Unreal Engine 游戏作品集</title>
   <link rel="stylesheet" href="vendor/pico/pico.conditional.blue.min.css">
   <link rel="stylesheet" href="vendor/videojs/video-js.min.css">
-  <link rel="stylesheet" href="media/portfolio.css?v=reel1">
+  <link rel="stylesheet" href="media/portfolio.css?v=cues2">
   <script defer src="vendor/videojs/video.min.js"></script>
   <script defer src="vendor/videojs/zh-CN.js"></script>
 </head>
@@ -55,15 +55,12 @@
         <button class="play" data-watch="1"><svg aria-hidden="true"><use href="#i-play-fill"/></svg><span>播放实机</span> <time>04:43</time></button>
         <button id="inspect" aria-expanded="false" aria-controls="chapters">技术看点 <span>＋</span></button>
       </div>
-      <div id="chapters" hidden></div>
-      <p class="note" hidden><b>飞行同步</b>　客户端先响应自己的飞行输入。收到服务器校正后，再从校正位置重放还没确认的输入。这段实录展示的是飞行效果，没有测量网络延迟。</p>
-      <p class="note" hidden><b>建造用料</b>　村民接单时先预留建材。即使木头还在仓里，铺路也不能花掉已经预留的那一份。</p>
-      <p class="note" hidden><b>命中判定</b>　只在出拳动画的有效时段内扫掠拳套路径。同一拳一旦判定接触，就不会在下一帧重复结算。<a href="https://github.com/redtidev1918/RingCraft">查看 RingCraft 源码</a></p>
     </div>
     <div id="step"><span id="num">01</span> / 03
       <button aria-label="上一部">←</button><button aria-label="下一部">→</button>
     </div>
   </section>
+  <div id="chapters" role="group" aria-label="技术看点，点击播放对应片段" hidden></div>
   <section id="library" aria-label="全部作品">
     <h2 id="works">精选作品 <small>SELECTED WORKS</small></h2>
     <div id="tiles">
@@ -124,13 +121,25 @@
   const projects = [
     {name:'Windborne', key:'wind', watch:1, genre:'双人飞行',
       text:'双人骑帚穿越花海，沿峡谷俯冲，贴着水面加速。',
-      cues:[[32,'飞行轨迹粒子'],[79,'掠水反馈'],[172,'双人跟飞']]},
+      cues:[
+        [32,'花海中的尾流','骑手飞过时，草花沿航迹弯折。RDG 调度 Compute Shader 更新尾流纹理，草花根据纹理偏移。'],
+        [79,'贴水飞行的浪花','留意水面留下的白色泡沫和向外飞溅的水花。泡沫由尾流纹理驱动，水花由 Niagara 粒子呈现。'],
+        [172,'双人同飞与移动预测','两名骑手一前一后穿过花田。客户端先预测飞行，收到服务器校正后，按时间戳恢复航向和加速储备，再重放未确认的移动。']
+      ]},
     {name:'HexKingdom', key:'hex', watch:0, genre:'策略建造',
       text:'在六边格海岛上选址建村，延伸道路，迎接第一个冬天。',
-      cues:[[74,'选址建村'],[144,'道路选格与铺设'],[233,'冬季地貌']]},
+      cues:[
+        [7,'换种子预览海岛','开局时可以更换种子，预览新的海岸线。线程池负责生成六边格地图，完成后用 AsyncTask 回到游戏线程刷新预览。'],
+        [144,'拖拽铺路与建材预留','拖动时，预览路径逐格延伸。系统跳过已有道路，只用尚未分配给村民任务的木材铺新路。'],
+        [233,'入冬后的粮食结算','积雪覆盖村庄后，农田停产。村民吃完冬餐，系统还要从库存中扣除预留粮，检查余粮能否再供一餐。']
+      ]},
     {name:'RingCraft', key:'ring', watch:2, genre:'第一人称拳击',
       text:'从第一人称视角观察对手出拳，在格挡与反击之间寻找空隙。',
-      cues:[[0,'近身攻防'],[10,'击倒反馈'],[19,'连续出拳']]}
+      cues:[
+        [0,'近身出拳与命中判定','蓝拳套连续几帧贴着对手，也只算一次命中。UAnimNotifyState 限定出拳的有效时段，系统在这段时间内沿拳套轨迹连续扫掠。'],
+        [10,'击倒后的视角切换','镜头从眼前的拳套切到擂台全景。第一人称单独渲染手臂，第三人称显示全身，两套模型共用出拳状态和命中结果。'],
+        [19,'对手的攻防选择','新一回合开始，对手举拳接近。AI 根据距离、体能和来拳更新黑板，行为树据此选择移动、防守或出拳。']
+      ]}
   ];
   const tiles = [...document.querySelectorAll('.tile')];
   const hero = document.querySelector('#scene img');
@@ -151,7 +160,7 @@
   covers[0] = hero.cloneNode();
   function expand(open) {
     chapters.hidden = !open;
-    document.querySelectorAll('.note').forEach((note,i) => note.hidden = !open || i !== current);
+    if (open) chapters.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'});
     inspect.setAttribute('aria-expanded', open);
     inspect.querySelector('span').textContent = open ? '−' : '＋';
   }
@@ -170,9 +179,16 @@
     play.querySelector('time').textContent = tiles[index].querySelector('time').textContent;
     expand(false);
     chapters.replaceChildren();
-    for (const [time,label] of project.cues) {
+    for (const [time,label,detail] of project.cues) {
       const button = document.createElement('button');
-      button.textContent = new Date(time*1000).toISOString().slice(14,19)+'  '+label;
+      const stamp = document.createElement('time');
+      stamp.dateTime = 'PT'+time+'S';
+      stamp.textContent = new Date(time*1000).toISOString().slice(14,19);
+      const title = document.createElement('strong');
+      title.textContent = label;
+      const summary = document.createElement('span');
+      summary.textContent = detail;
+      button.append(stamp,title,summary);
       button.onclick = () => watch(button,project.watch,time);
       chapters.append(button);
     }
