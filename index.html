@@ -15,7 +15,11 @@
   h2 {margin: 0 0 8px}
   p {margin: 0 0 14px; line-height: 1.6; color: #c1cdc7}
   video {display: block; width: 100%; max-height: 65vh; background: #080c0c}
-  .cover {display: block; width: 100%; height: auto}
+  .player {position: relative; background: #080c0c}
+  .player:has(.play:not([hidden])) video {aspect-ratio: 16/9; object-fit: contain; pointer-events: none}
+  .play {position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); max-width: 92%; width: max-content; padding: .75em 1em; border: 1px solid #b6ddc6; border-radius: 8px; background: #111718; color: #ecf0eb; cursor: pointer; font: inherit}
+  .play:focus-visible {outline: 3px solid #fff; outline-offset: 3px}
+  .play-status {padding: .5em 1em; margin: 0}
   h3 {margin: 20px 0 8px}
   footer {border-top: 1px solid #51605b; padding-top: 18px}
 </style>
@@ -25,46 +29,134 @@
     <h2>HexKingdom</h2>
     <p>从放下主楼、铺路建村，到架起箭塔守过第一个冬天。</p>
     <h3>完整试玩 · 4 分 43 秒</h3>
-    <video controls playsinline preload="metadata" poster="HexKingdom-poster.jpg" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" src="HexKingdom.mp4?v=first-winter" data-mirror-playlist="media/hexkingdom/clip.m3u8"></video>
+    <div class="player">
+      <video controls playsinline preload="none" poster="HexKingdom-poster.jpg" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" data-mp4="HexKingdom.mp4?v=first-winter" data-mirror-playlist="media/hexkingdom/clip.m3u8"></video>
+      <button type="button" class="play" aria-label="播放 HexKingdom 完整试玩"><span aria-hidden="true">▶</span> 播放 HexKingdom 完整试玩</button>
+      <p class="play-status" role="status" hidden></p>
+    </div>
   </section>
   <section id="windborne">
     <h2>Windborne</h2>
     <p>房主操纵扫帚飞过花田、掠过水面并在屋顶着陆，另一名骑手自动跟飞。Windows 独立游戏窗口连续实录。</p>
     <h3>房主视角 · 4 分 43 秒 · 720p</h3>
-    <video controls playsinline preload="metadata" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-playlist="media/windborne-720p/flight.m3u8"></video>
+    <div class="player">
+      <video controls playsinline preload="none" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-playlist="media/windborne-720p/flight.m3u8"></video>
+      <button type="button" class="play" aria-label="播放 Windborne 房主视角"><span aria-hidden="true">▶</span> 播放 Windborne 房主视角</button>
+      <p class="play-status" role="status" hidden></p>
+    </div>
   </section>
   <section id="ringcraft">
     <h2>RingCraft</h2>
     <p>Windows 独立窗口真人试玩。第一人称对局中可以看到蓝角挡下来拳、击中对手脸侧，以及进攻时挥空。</p>
     <h3>精华版 · 26 秒</h3>
-    <video controls playsinline preload="metadata" poster="RingCraft-poster.jpg" aria-label="RingCraft 连续对局精华" src="RingCraft-highlight.mp4" data-mirror-playlist="media/ringcraft-highlight/clip.m3u8"></video>
+    <div class="player">
+      <video controls playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-mirror-playlist="media/ringcraft-highlight/clip.m3u8"></video>
+      <button type="button" class="play" aria-label="播放 RingCraft 精华"><span aria-hidden="true">▶</span> 播放 RingCraft 精华</button>
+      <p class="play-status" role="status" hidden></p>
+    </div>
     <h3>完整版 · 2 分 36 秒</h3>
-    <video controls playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 真人试玩全程" src="RingCraft.mp4" data-mirror-playlist="media/ringcraft-full/clip.m3u8"></video>
+    <div class="player">
+      <video controls playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft 真人试玩全程" data-mp4="RingCraft.mp4" data-mirror-playlist="media/ringcraft-full/clip.m3u8"></video>
+      <button type="button" class="play" aria-label="播放 RingCraft 完整版"><span aria-hidden="true">▶</span> 播放 RingCraft 完整版</button>
+      <p class="play-status" role="status" hidden></p>
+    </div>
   </section>
 </main>
 <footer>
   <p>视频加载缓慢时，可切换到另一个站点观看。</p>
   <nav aria-label="播放站点"><a href="https://redtidev1918.github.io/UE-Demos/">GitHub 主站</a><a href="https://ue-demos.redtidev1918.workers.dev/">Cloudflare 备用站</a></nav>
 </footer>
-<script src="vendor/hls.light.min.js"></script>
 <script>
-  // Workers static assets ignore Range requests. Serve complete HLS segments there.
   const isMirror = location.hostname === 'ue-demos.redtidev1918.workers.dev';
-  for (const video of document.querySelectorAll('video')) {
-    const playlist = video.dataset.playlist || (isMirror && video.dataset.mirrorPlaylist);
-    if (!playlist) continue;
+  const videos = [...document.querySelectorAll('video')];
+  let hlsScript;
+  let activeVideo;
 
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = playlist;
-    } else if (window.Hls && window.Hls.isSupported()) {
-      const startOnPlay = video.preload === 'none';
-      const player = new window.Hls({ autoStartLoad: !startOnPlay });
-      if (startOnPlay) {
-        video.addEventListener('play', () => player.startLoad(), { once: true });
-      }
-      player.loadSource(playlist);
-      player.attachMedia(video);
+  function loadHls() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (!hlsScript) hlsScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'vendor/hls.light.min.js';
+      script.onload = () => window.Hls ? resolve(window.Hls) : reject(new Error('HLS unavailable'));
+      script.onerror = reject;
+      document.head.append(script);
+    }).catch(error => { hlsScript = undefined; throw error; });
+    return hlsScript;
+  }
+
+  for (const video of videos) {
+    const wrap = video.closest('.player');
+    const button = wrap.querySelector('.play');
+    const status = wrap.querySelector('.play-status');
+    let hls;
+    let triedMp4;
+    let attempt = 0;
+    function showError() {
+      attempt++;
+      if (hls) { hls.destroy(); hls = undefined; }
+      video.removeAttribute('src');
+      video.load();
+      video.controls = false;
+      button.hidden = false;
+      status.textContent = '暂时无法播放。可重试，或切换到页底的另一个站点。';
+      status.hidden = false;
     }
+    function play() {
+      if (activeVideo !== video) return;
+      video.play().catch(error => {
+        if (activeVideo !== video || error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') {
+          status.textContent = '视频已就绪，请点播放器的播放按钮。';
+          status.hidden = false;
+        }
+      });
+    }
+    function useMp4() {
+      if (!video.dataset.mp4 || triedMp4) { showError(); return; }
+      triedMp4 = true;
+      if (hls) { hls.destroy(); hls = undefined; }
+      video.src = video.dataset.mp4;
+      play();
+    }
+    video.controls = false;
+    video.addEventListener('error', () => {
+      if (!button.hidden) return;
+      if (!hls) useMp4();
+    });
+    video.addEventListener('playing', () => {
+      activeVideo = video;
+      for (const other of videos) if (other !== video) other.pause();
+      status.hidden = true;
+    });
+    button.addEventListener('click', async () => {
+      activeVideo = video;
+      for (const other of videos) if (other !== video) other.pause();
+      const currentAttempt = ++attempt;
+      triedMp4 = false;
+      status.hidden = true;
+      button.hidden = true;
+      video.controls = true;
+      video.focus({preventScroll: true});
+      const playlist = video.dataset.playlist || (isMirror && video.dataset.mirrorPlaylist);
+      if (!playlist) { useMp4(); return; }
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = playlist;
+        play();
+        return;
+      }
+      try {
+        const Hls = await loadHls();
+        if (currentAttempt !== attempt) return;
+        if (!Hls.isSupported()) { useMp4(); return; }
+        hls = new Hls({maxBufferLength: 18, maxMaxBufferLength: 24});
+        hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) useMp4(); });
+        hls.on(Hls.Events.MANIFEST_PARSED, play);
+        hls.loadSource(playlist);
+        hls.attachMedia(video);
+      } catch (_) {
+        if (currentAttempt === attempt) useMp4();
+      }
+    });
   }
 </script>
 </html>
