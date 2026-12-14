@@ -1,0 +1,9 @@
+Paper Shaders
+Copyright 2026 Paper
+
+Powered by Paper Shaders:
+https://shaders.paper.design
+
+Distribution: @paper-design/shaders 0.0.84, Apache-2.0.
+Bundled and minified with esbuild 0.28.2, selecting ShaderMount,
+meshGradientFragmentShader and getShaderColorFromString.
