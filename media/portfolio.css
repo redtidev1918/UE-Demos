@@ -187,3 +187,22 @@ h2 small{color:#9399a3;font-size:11px}
  .art time{font-size:10px;right:5px;bottom:5px}
  h2{font-size:18px;margin-bottom:14px}
 }
+#inspect b{font-weight:inherit}
+.actions:has(.full:not([hidden])){display:grid;grid-template-columns:max-content max-content;width:fit-content;gap:8px}
+#full-inspect{background:#171b20df;border:1px solid #ffffff52}
+#full-inspect span{margin-left:12px}
+#full-inspect:hover,.actions button[aria-expanded=true]{color:var(--lime);border-color:var(--lime)}
+.full time{margin-left:6px;font-size:13px}
+#timeline:not([hidden]){display:grid;grid-template-columns:repeat(6,1fr);background:#171b20}
+#timeline button{font-size:13px;line-height:1.6;padding:8px 2px;border-top:2px solid transparent}
+#timeline button:hover,#timeline button[aria-current]{background:#242932;color:var(--lime);border-color:currentColor}
+#screen.match{width:min(96vw,1120px,max(320px,calc((100dvh - 204px)*1.7778)))}
+@media(max-width:800px){
+ #timeline:not([hidden]){grid-template-columns:repeat(3,1fr)}
+ #timeline button{font-size:12px;padding:5px 0}
+}
+@media(max-width:590px){
+ #screen.match{width:100vw}
+ #full-inspect span{margin-left:4px}
+ .actions:has(.full:not([hidden])) button{padding:0 10px}
+}

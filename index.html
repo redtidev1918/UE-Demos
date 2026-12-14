@@ -7,7 +7,7 @@
   <title>Redtide1918 · Unreal Engine 游戏作品集</title>
   <link rel="stylesheet" href="vendor/pico/pico.conditional.blue.min.css">
   <link rel="stylesheet" href="vendor/videojs/video-js.min.css">
-  <link rel="stylesheet" href="media/portfolio.css?v=cues2">
+  <link rel="stylesheet" href="media/portfolio.css?v=match1">
   <script defer src="vendor/videojs/video.min.js"></script>
   <script defer src="vendor/videojs/zh-CN.js"></script>
 </head>
@@ -53,7 +53,9 @@
       <p id="description">双人骑帚穿越花海，沿峡谷俯冲，贴着水面加速。</p>
       <div class="actions">
         <button class="play" data-watch="1"><svg aria-hidden="true"><use href="#i-play-fill"/></svg><span>播放实机</span> <time>04:43</time></button>
-        <button id="inspect" aria-expanded="false" aria-controls="chapters">技术看点 <span>＋</span></button>
+        <button id="inspect" aria-expanded="false" aria-controls="chapters"><b>技术看点</b> <span>＋</span></button>
+        <button class="full" hidden>完整对局 <time>02:36</time></button>
+        <button id="full-inspect" aria-expanded="false" aria-controls="chapters" hidden>全场看点 <span>＋</span></button>
       </div>
     </div>
     <div id="step"><span id="num">01</span> / 03
@@ -98,9 +100,10 @@
   <div class="player" data-title="RingCraft · 对局精华" data-project="ringcraft" hidden>
     <video class="video-js vjs-big-play-centered" playsinline preload="none" aria-label="RingCraft 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-playlist="media/abr-v1/highlight/index.m3u8"></video>
   </div>
-  <div class="player" data-title="RingCraft · 完整对局" data-project="ringcraft" hidden>
+  <div class="player" data-title="RingCraft · 完整对局" data-project="ringcraft-full" hidden>
     <video class="video-js vjs-big-play-centered" playsinline preload="none" aria-label="RingCraft 真人试玩全程" data-mp4="RingCraft.mp4" data-playlist="media/abr-v1/full/index.m3u8"></video>
   </div>
+  <nav id="timeline" aria-label="完整对局时间轴" hidden></nav>
 </dialog>
 <script>
   const menu = document.querySelector('details.dropdown');
@@ -141,6 +144,17 @@
         [19,'对手的攻防选择','新一回合开始，对手举拳接近。AI 根据距离、体能和来拳更新黑板，行为树据此选择移动、防守或出拳。']
       ]}
   ];
+  const match = {
+    watch:3,
+    cues:[
+      [24,'起手与选招','开局靠近对手，蓝方先伸出左拳。Enhanced Input 采集鼠标手势，结合瞄准部位和双方距离，从 DataTable 配置的 16 种变体中选招。'],
+      [30,'拳套接触与格挡','红方双拳护脸，蓝拳碰到对方的拳套。UAnimNotifyState 限定检测时段，系统沿拳套路径连续扫掠，区分格挡、命中和挥空。'],
+      [38,'拉开距离再接近','两人拉开到能看清对手全身的距离，随后再次接近。AI 将距离、体能和来拳信息写入黑板，行为树据此选择移动、防守或进攻。'],
+      [62,'出拳后收拳护脸','蓝方出拳后收回手臂，双拳挡住视野。检测窗口只覆盖攻击动作的一部分，收拳时经过对手也不会再次结算同一拳。'],
+      [95,'近身换拳与选招权重','留意红方举拳防守后接着出拳。常规进攻时，AI 根据当前距离和战术倾向给候选招式分配权重，再抽取下一招。'],
+      [142,'击倒与全景切换','蓝方伸拳后，对手倒地，镜头切到擂台全景。第一人称独立手臂与第三人称全身模型分开渲染，共用出拳状态和同一次命中结果。']
+    ]
+  };
   const tiles = [...document.querySelectorAll('.tile')];
   const hero = document.querySelector('#scene img');
   const play = document.querySelector('.play');
@@ -158,13 +172,44 @@
   });
   // Keep the first texture independent of the displayed image.
   covers[0] = hero.cloneNode();
-  function expand(open) {
-    chapters.hidden = !open;
-    if (open) chapters.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'});
-    inspect.setAttribute('aria-expanded', open);
-    inspect.querySelector('span').textContent = open ? '−' : '＋';
+  const full = document.querySelector('.full');
+  const fullInspect = document.querySelector('#full-inspect');
+  const timeline = document.querySelector('#timeline');
+  const clock = time => new Date(time*1000).toISOString().slice(14,19);
+
+  function showChapters(active) {
+    for (const toggle of [inspect, fullInspect]) {
+      toggle.setAttribute('aria-expanded', toggle === active);
+      toggle.querySelector('span').textContent = toggle === active ? '−' : '＋';
+    }
+    chapters.hidden = !active;
+    chapters.replaceChildren();
+    if (!active) return;
+    const project = active === fullInspect ? match : projects[current];
+    chapters.setAttribute('aria-label',players[project.watch].dataset.title+' 技术看点');
+    for (const [time,label,detail] of project.cues) {
+      const button = document.createElement('button');
+      const stamp = document.createElement('time');
+      stamp.dateTime = 'PT'+time+'S';
+      stamp.textContent = clock(time);
+      const title = document.createElement('strong');
+      title.textContent = label;
+      const summary = document.createElement('span');
+      summary.textContent = detail;
+      button.append(stamp,title,summary);
+      button.onclick = () => watch(button,project.watch,time);
+      chapters.append(button);
+    }
+    chapters.firstElementChild.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'});
   }
-  inspect.onclick = () => expand(chapters.hidden);
+  for (const toggle of [inspect, fullInspect]) {
+    toggle.onclick = () => {
+      const show = toggle.getAttribute('aria-expanded') !== 'true';
+      showChapters(show ? toggle : null);
+      if (current === 2) history.replaceState(null,'',show && toggle === fullInspect ? '#ringcraft-full' : '#ringcraft');
+    };
+  }
+  full.onclick = () => watch(full,match.watch);
   function select(index) {
     const project = projects[index];
     const old = current;
@@ -177,33 +222,20 @@
     play.dataset.watch = project.watch;
     play.querySelector('span').textContent = index===2 ? '播放精华' : '播放实机';
     play.querySelector('time').textContent = tiles[index].querySelector('time').textContent;
-    expand(false);
-    chapters.replaceChildren();
-    for (const [time,label,detail] of project.cues) {
-      const button = document.createElement('button');
-      const stamp = document.createElement('time');
-      stamp.dateTime = 'PT'+time+'S';
-      stamp.textContent = new Date(time*1000).toISOString().slice(14,19);
-      const title = document.createElement('strong');
-      title.textContent = label;
-      const summary = document.createElement('span');
-      summary.textContent = detail;
-      button.append(stamp,title,summary);
-      button.onclick = () => watch(button,project.watch,time);
-      chapters.append(button);
-    }
-    document.querySelector('.full').hidden = index!==2;
+    showChapters(null);
+    full.hidden = fullInspect.hidden = index!==2;
+    inspect.querySelector('b').textContent = index===2 ? '精华看点' : '技术看点';
     if (old===index) return;
     hero.src = covers[index].src;
     transition?.(covers[old],covers[index],!reduce.matches);
   }
-  const full = document.createElement('button');
-  full.className = 'full';
-  full.textContent = '完整对局 02:36 ↗';
-  full.onclick = () => watch(full,3);
-  inspect.after(full);
   function fromHash() {
-    select(Math.max(0,tiles.findIndex(t => '#'+t.id===location.hash)));
+    if (location.hash === '#ringcraft-full') {
+      select(2);
+      showChapters(fullInspect);
+    } else {
+      select(Math.max(0,tiles.findIndex(t => '#'+t.id===location.hash)));
+    }
   }
   fromHash();
   window.addEventListener('hashchange',fromHash);
@@ -245,6 +277,36 @@
     }, {once:true});
   }
   play.onclick = () => watch(play,Number(play.dataset.watch));
+  // Each chapter seeks within the active stream, without creating a second player.
+  function attachTimeline(video,player) {
+    const buttons = match.cues.map(([time,label,detail]) => {
+      const jump = document.createElement('button');
+      jump.title = detail;
+      jump.append(clock(time), document.createElement('br'), label);
+      jump.onclick = () => {
+        if (player) player.currentTime(time);
+        else video.currentTime = time;
+        video.play().catch(()=>{});
+      };
+      return jump;
+    });
+    timeline.replaceChildren(...buttons);
+    timeline.hidden = false;
+    let previous = -1;
+    function sync(){
+      const active = match.cues.findLastIndex(([time]) => video.currentTime >= time);
+      if (active===previous) return;
+      buttons[previous]?.removeAttribute('aria-current');
+      buttons[active]?.setAttribute('aria-current','time');
+      previous = active;
+    }
+    video.addEventListener('timeupdate',sync);
+    modal.addEventListener('close', () => {
+      video.removeEventListener('timeupdate',sync);
+      timeline.hidden = true;
+      timeline.replaceChildren();
+    }, {once:true});
+  }
   function watch(button,index,start) {
       modal.dispatchEvent(new Event('opening'));
       const wrap = players[index];
@@ -255,6 +317,7 @@
       modal.querySelector('.alternate').href = mirror.href + '#' + wrap.dataset.project;
       wrap.hidden = false;
       modal.showModal();
+      modal.classList.toggle("match", index===match.watch);
 
       // Allow immediate playback even before the deferred Video.js script arrives.
       let player;
@@ -284,6 +347,7 @@
         video.play().catch(() => {}); // Native controls remain available.
       }
 
+      if (index === match.watch) attachTimeline(video, player);
       modal.addEventListener('close', () => {
         wrap.dataset.position = video.ended ? 0 : video.currentTime;
         if (player) {
