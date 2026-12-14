@@ -43,6 +43,9 @@ def check(browser, mode):
         page.wait_for_function("v => !v.seeking && v.currentTime > v.duration / 2 && !v.paused", arg=video)
         assert page.evaluate("[...document.querySelectorAll('video')].filter(v => !v.paused).length") == 1
         assert not errors, errors
+        page.keyboard.press("Escape")
+        page.locator("#screen").wait_for(state="hidden")
+        assert page.evaluate("videojs.getAllPlayers().length") == 0
         print(mode, i, "OK", flush=True)
     page.locator(".play").first.click()
     page.wait_for_function('''() => {
