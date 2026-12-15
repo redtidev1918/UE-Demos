@@ -70,3 +70,32 @@ dialog::backdrop {background:#000c}
   .toolbar {gap:6px;padding:6px}
   .toolbar h2 {font-size:13px}
 }
+
+.back,.summary,.watch,.single .views,.single h3,.single footer a,.project[hidden] {display:none}
+.single .back {display:inline-block;margin-top:28px;color:#555}
+.single .back:hover {color:#bb3722}
+.single .section-head {margin:28px 0}
+.single .projects {display:block}
+.single .project:not([hidden]) {display:grid;grid-template-columns:1.9fr 1fr;align-items:center;gap:5%;scroll-margin-top:100vh}
+.single .cover {width:100%}
+.single .start {display:grid;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:60px;height:60px;font-size:34px}
+.single .details {margin:0}
+.single .info {font-size:16px;color:#18191a;font-weight:600}
+.single .summary {display:block;margin:12px 0 22px;color:#555;line-height:1.8}
+.single .watch {display:inline-block;background:#191919;color:white;padding:11px 20px}
+.single .watch:hover {background:#bb3722}
+.single .full {display:inline-flex;position:static;margin-left:14px}
+.single .moments {margin-top:18px;border-top:1px solid #ddd;padding-top:10px}
+.single .moments button {font-size:15px;min-height:40px}
+.single #ringcraft .details {display:flex;flex-wrap:wrap;align-items:center}
+.single .moments,.single .summary {width:100%}
+.single .moments {order:1}
+@media(max-width:960px){
+  .single .project:not([hidden]) {grid-template-columns:1fr;gap:22px}
+  .single .section-head {margin:18px 0}
+  .single .back {margin-top:18px}
+  .single .summary {margin:6px 0 14px}
+  .single .watch {padding:11px 14px}
+  .single .moments {margin-top:14px;padding-top:5px}
+  .single footer {margin-top:30px}
+}

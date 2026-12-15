@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Redtide1918 · Unreal Engine 游戏作品集</title>
-<link rel="stylesheet" href="media/portfolio.css?v=highlights">
+<link rel="stylesheet" href="media/portfolio.css?v=projects">
 </head>
 <body>
 <!-- Bootstrap Icons 1.13.2, MIT license in vendor/bootstrap-icons/LICENSE -->
@@ -27,6 +27,7 @@
   </nav>
 </header>
 <main>
+  <a class="back" href="./">← 全部作品</a>
   <div class="section-head">
     <div><p>UNREAL ENGINE</p><h1>游戏作品集</h1></div>
       <div class="views" role="group" aria-label="排列方式">
@@ -42,8 +43,10 @@
           <span class="start" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
         </button>
         <div class="details">
-          <h3>HexKingdom</h3>
+          <h3><a href="#hexkingdom">HexKingdom</a></h3>
           <div class="info">策略建造<span>·</span>完整试玩</div>
+          <div class="summary">在六边形地图上铺路建村，架起箭塔，守住第一个冬天。</div>
+          <button class="watch" data-watch="0">▶　播放演示</button>
           <div class="moments" role="group" aria-label="跳转到精彩片段">
             <button data-watch="0" data-start="105"><span>01:45</span>铺路</button>
             <button data-watch="0" data-start="225"><span>03:45</span>入冬</button>
@@ -58,8 +61,10 @@
           <span class="start" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
         </button>
         <div class="details">
-          <h3>Windborne</h3>
+          <h3><a href="#windborne">Windborne</a></h3>
           <div class="info">双人飞行<span>·</span>房主视角</div>
+          <div class="summary">与同伴骑上扫帚，穿过花田，掠过水面，降落在屋顶。</div>
+          <button class="watch" data-watch="1">▶　播放演示</button>
           <div class="moments" role="group" aria-label="跳转到精彩片段">
             <button data-watch="1" data-start="30"><span>00:30</span>双飞</button>
             <button data-watch="1" data-start="89"><span>01:29</span>掠水</button>
@@ -74,8 +79,10 @@
           <span class="start" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-play-fill"/></svg></span>
         </button>
         <div class="details">
-          <h3>RingCraft</h3>
+          <h3><a href="#ringcraft">RingCraft</a></h3>
           <div class="info">第一人称拳击<span>·</span>对局精华</div>
+          <div class="summary">在第一人称对局中观察对手的动作，格挡来拳，抓住空当反击。</div>
+          <button class="watch" data-watch="2">▶　播放精华</button>
           <div class="moments" role="group" aria-label="跳转到精彩片段">
             <button data-watch="2" data-start="3"><span>00:03</span>近战</button>
             <button data-watch="2" data-start="11"><span>00:11</span>击倒</button>
@@ -114,6 +121,9 @@
 
   const mirror = document.querySelector('nav .alternate');
   if (mirror.host === location.host) mirror.href = 'https://redtidev1918.github.io/UE-Demos/';
+  const baseTitle = document.title;
+  const mirrorBase = mirror.href;
+  const projects = document.querySelectorAll('.project');
   const screen = document.querySelector('#screen');
   screen.oncancel = e => {
     e.preventDefault();
@@ -122,6 +132,20 @@
   screen.onclick = e => {
     if (e.target === screen) screen.querySelector('button').click();
   };
+
+  function showProject() {
+    const active = [...projects].find(item => item.id === location.hash.slice(1).toLowerCase());
+    if (screen.open) screen.querySelector('button').click();
+    document.body.classList.toggle('single', !!active);
+    for (const item of projects) item.hidden = !!active && item !== active;
+    const name = active?.querySelector('h3').textContent;
+    document.querySelector('h1').textContent = name || '游戏作品集';
+    document.title = name ? name + ' · ' + baseTitle : baseTitle;
+    mirror.href = mirrorBase + (active ? '#' + active.id : '');
+    if (active) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', showProject);
+  showProject();
 
   let bundle;
   function loadPlayer() {
@@ -154,7 +178,7 @@
       const video = wrap.querySelector('video');
       const {playlist, mp4} = video.dataset;
       screen.querySelector('h2').textContent = wrap.dataset.title;
-      screen.querySelector('a').href = mirror.href + '#' + wrap.dataset.project;
+      screen.querySelector('a').href = mirrorBase + '#' + wrap.dataset.project;
       wrap.hidden = false;
       screen.showModal();
       let player, closed = false;
