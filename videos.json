@@ -1,0 +1,105 @@
+{
+  "release": "abr-v3",
+  "ffmpeg": "9.0.2-essentials_build-www.gyan.dev",
+  "format": "h264-aac-ts",
+  "segment": 2,
+  "films": [
+    {
+      "id": "hex",
+      "title": "HexKingdom｜六角王国 · 完整试玩",
+      "project": "hexkingdom",
+      "source": "2026-12-11_21-00-20.mp4",
+      "sha256": "451d1d6ba3a76d2d8dfdc9cf4a3b0cd5dd01411e8f8ba3bd08b44029409bae93",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration": 283,
+      "levels": {
+        "720": 2300,
+        "540": 1050,
+        "480": 620
+      },
+      "mp4": "HexKingdom.mp4?v=first-winter",
+      "poster": "media/hex-winter.jpg",
+      "cover_at": 105,
+      "preview": "preview.jpg",
+      "step": 5,
+      "chapters": [
+        105,
+        225
+      ]
+    },
+    {
+      "id": "windborne",
+      "title": "Windborne｜御风之旅 · 房主视角",
+      "project": "windborne",
+      "source": "Windborne-Host.mp4",
+      "sha256": "833041a37f9661db6dc36b76acf4646522defc48155a2705ed0aaca125e27437",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "duration": 282.833333,
+      "levels": {
+        "720": 2650,
+        "540": 1200,
+        "480": 700
+      },
+      "mp4": "Windborne-full.mp4",
+      "poster": "Windborne-poster.jpg?v=host-flight",
+      "cover_at": 30,
+      "preview": "preview.jpg",
+      "step": 5,
+      "chapters": [
+        30,
+        89
+      ]
+    },
+    {
+      "id": "highlight",
+      "title": "RingCraft｜一拳之距 · 对局精华",
+      "project": "ringcraft",
+      "source": "RingCraft-highlight.mp4",
+      "sha256": "dd9c1943dbc30010ec9655f8cc2a597cca15fc3f3379d1243707a6b947dce557",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "duration": 26,
+      "levels": {
+        "720": 4300,
+        "540": 1700,
+        "480": 950
+      },
+      "mp4": "RingCraft-highlight.mp4",
+      "poster": "RingCraft-poster.jpg",
+      "cover_at": 3,
+      "preview": "preview.jpg",
+      "step": 1,
+      "chapters": [
+        3,
+        11
+      ]
+    },
+    {
+      "id": "full",
+      "title": "RingCraft｜一拳之距 · 完整对局",
+      "project": "ringcraft",
+      "source": "RingCraft.mp4",
+      "sha256": "f1bfed100655e25d7e95251ea7304a3ffa63f692e5cd9f9421c2aa18599e8276",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "duration": 155.65,
+      "levels": {
+        "720": 2900,
+        "540": 1400,
+        "480": 780
+      },
+      "mp4": "RingCraft.mp4",
+      "poster": "RingCraft-poster.jpg",
+      "cover_at": 5,
+      "preview": "preview.jpg",
+      "step": 3,
+      "chapters": []
+    }
+  ]
+}
