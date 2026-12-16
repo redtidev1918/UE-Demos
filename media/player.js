@@ -206,7 +206,9 @@
         player.error(null);
         player.src({src, type: fallback ? 'video/mp4' : hls});
       } else video.src = src;
-      if (playing) play();
+      // Let VHS finish its initial seek before playing a chapter. Otherwise
+      // its start-of-stream handling can race the requested position.
+      if (playing && (!position || nativeHls || fallback)) play();
       watchdog();
     }
 
@@ -229,8 +231,12 @@
     on('error', recover);
     on('loadedmetadata', () => {
       pending = false;
-      if (position >= video.duration) position = 0;
-      if (position) video.currentTime = position;
+      if (video.duration > 0 && position >= video.duration) position = 0;
+      if (position) {
+        if (player) player.currentTime(position);
+        else video.currentTime = position;
+      }
+      if (playing && !nativeHls && !fallback && video.paused) play();
       video.playbackRate = rate;
       displayHeight();
     });
