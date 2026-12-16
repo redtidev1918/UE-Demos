@@ -1,3 +1,6 @@
 # Cloudflare Workers Static Assets / Pages. Never overwrite a published version.
 /media/abr-v1/*
   Cache-Control: public, max-age=31536000, immutable
+
+/media/abr-v2/*
+  Cache-Control: public, max-age=31536000, immutable
