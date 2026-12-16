@@ -53,7 +53,7 @@ def public(name):
 
 
 def config():
-    data = catalog()
+    data = read(Path("videos.json"))
     safe(data["release"])
     require(data["format"] == "h264-aac-ts" and data["segment"] == 2, "Unsupported format")
     seen = set()
@@ -171,8 +171,9 @@ def assemble(data,v,root):
             master = (src/"index.m3u8").read_text("utf8").splitlines()
             name = part+".m3u8"
             tags.extend([master[master.index(name)-1],name,""])
-            for f in [src/name,*src.glob(part+"-*.ts")]:
-                shutil.copyfile(f,folder/f.name)
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(6) as pool:
+                list(pool.map(lambda f:shutil.copyfile(f,folder/f.name),[src/name,*src.glob(part+"-*.ts")]))
         else:
             target = folder/(part+".jpg")
             shutil.copyfile(src/target.name,target)

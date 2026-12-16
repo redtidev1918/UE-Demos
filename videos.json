@@ -1,5 +1,6 @@
 {
   "release": "abr-v3",
+  "worker_chunk_mib": 4,
   "ffmpeg": "9.0.2-essentials_build-www.gyan.dev",
   "format": "h264-aac-ts",
   "segment": 2,

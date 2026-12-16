@@ -2,6 +2,7 @@
 import http.server
 import subprocess
 import sys
+from functools import partial
 from urllib.parse import urlsplit
 from io import BytesIO
 
@@ -12,6 +13,11 @@ port = 8766 if baseline else 8765
 
 
 class Site(RangeRequestHandler):
+    def end_headers(self):
+        if self.path.startswith(("/vendor/", "/media/abr-")):
+            self.send_header("Cache-Control","public, max-age=3600")
+        super().end_headers()
+
     extensions_map = {**RangeRequestHandler.extensions_map,
                       ".ts": "video/mp2t", ".m3u8": "application/vnd.apple.mpegurl"}
 
@@ -38,4 +44,5 @@ class Site(RangeRequestHandler):
 
 
 if __name__ == "__main__":
-    http.server.ThreadingHTTPServer(("127.0.0.1",port), Site).serve_forever()
+    handler = partial(Site,directory="dist/pages") if "--package" in sys.argv else Site
+    http.server.ThreadingHTTPServer(("127.0.0.1",port), handler).serve_forever()
