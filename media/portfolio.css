@@ -36,6 +36,11 @@ h3 {margin:0 0 4px;font-size:24px;letter-spacing:-.8px}
 .list article {display:flex;align-items:center;gap:28px}
 .list .cover {width:26%}
 .list .details {margin:0;flex:1}
+body:not(.single) #ringcraft .details {display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+#ringcraft h3 {width:100%;word-break:keep-all}
+body:not(.single) #ringcraft .full {position:static;margin-left:auto}
+body:not(.single) #ringcraft .moments {width:100%;order:1}
+.toolbar .alternate {white-space:nowrap}
 footer {border-top:1px solid #ddd;margin:90px 0 0;padding:24px 0}
 a:hover,.full:hover,.toolbar button:hover {color:#d63620}
 dialog {padding:0;background:#111;color:white;border:0;width:min(96vw,1100px,150vh)}
@@ -75,6 +80,9 @@ dialog::backdrop {background:#000c}
 .single .back {display:inline-block;margin-top:28px;color:#555}
 .single .back:hover {color:#bb3722}
 .single .section-head {margin:28px 0}
+@media(max-width:500px){
+  .single:has(#ringcraft:not([hidden])) h1 {word-break:keep-all;font-size:6.4vw}
+}
 .single .projects {display:block}
 .single .project:not([hidden]) {display:grid;grid-template-columns:1.9fr 1fr;align-items:center;gap:5%;scroll-margin-top:100vh}
 .single .cover {width:100%}
