@@ -2,11 +2,13 @@
 import json
 import sys
 from playwright.sync_api import sync_playwright
+from encode_v3 import catalog
 
-url, channel, profile = sys.argv[1:]
+url, channel, profile = sys.argv[1:4]
+warm = "--warm" in sys.argv
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel=channel)
-    for i in range(4):
+    for i in range(len(catalog()["films"])):
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         cdp = page.context.new_cdp_session(page)
         cdp.send("Network.enable")
@@ -21,6 +23,13 @@ with sync_playwright() as pw:
                 downloadThroughput=mbps * 125000, uploadThroughput=250000))
 
         speed(2 if profile == "slow" else 20)
+        if warm:
+            page.goto(url)
+            page.locator('[data-watch]').first.hover()
+            page.wait_for_function("window.videojs && videojs.options.languages['zh-cn']")
+            page.wait_for_load_state("networkidle")
+            sizes.clear()
+            paths.clear()
         page.goto(url)
         page.wait_for_timeout(400)
         home = sum(sizes)
@@ -55,7 +64,9 @@ with sync_playwright() as pw:
             page.wait_for_timeout(3000)
         except Exception as error:
             print(str(error), file=sys.stderr)
-        print(json.dumps(dict(browser=browser.version, channel=channel, profile=profile,
+        cached = page.evaluate("""performance.getEntriesByType('resource').filter(
+            e=>e.name.includes('/vendor/') && e.transferSize===0 && e.decodedBodySize>0).length""")
+        print(json.dumps(dict(browser=browser.version, channel=channel, profile=profile, warm=warm, cached=cached,
                               video=i, home=home, total=sum(sizes), metrics=page.evaluate("window.m"),
                               mp4=any(".mp4" in p for p in paths))), flush=True)
         page.close()

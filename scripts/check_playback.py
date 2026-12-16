@@ -3,6 +3,7 @@ import os
 import sys
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
+from encode_v3 import catalog
 
 URL = os.getenv("SITE_URL", "http://127.0.0.1:8765/")
 VIDEO = "document.querySelector('.player:not([hidden]) video')"
@@ -19,7 +20,7 @@ def check(browser, mode):
     if mode == "native":
         page.route("**/video.min.js", lambda r: r.abort())
     page.goto(URL)
-    assert not any(p.endswith((".ts",".mp4",".m3u8","video.min.js")) for p in requests)
+    assert not any(p.endswith((".ts",".mp4",".m3u8")) for p in requests)
 
     def wait(expr):
         try:
@@ -36,7 +37,7 @@ def check(browser, mode):
         assert page.evaluate("!window.videojs || videojs.getAllPlayers().length===0")
         assert not errors, errors
 
-    for i in range(4):
+    for i in range(len(catalog()["films"])):
         button = page.locator(f'[data-watch="{i}"]').first
         start = len(requests)
         button.click()
@@ -44,6 +45,10 @@ def check(browser, mode):
         if mode == "normal":
             assert not any(p.endswith(".mp4") for p in requests[start:])
             wait("v.videoHeight===720")
+            # Move from the cover to the controls, even if the initial
+            # cursor position coincides with the video centre.
+            page.locator("video:visible").hover(position={"x":40,"y":40})
+            page.locator("video:visible").hover(position={"x":80,"y":90})
             page.locator(".vjs-progress-holder").hover()
             page.locator(".seek-preview").wait_for(state="visible")
             assert page.locator(".seek-preview").evaluate("""async el => {

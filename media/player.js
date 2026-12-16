@@ -229,7 +229,10 @@
       else video.addEventListener(event, handler, {signal: lifecycle.signal});
     };
     on('error', recover);
-    on('loadedmetadata', () => {
+    function beginVod() {
+      // MSE may initially expose only the first buffered second and an
+      // infinite duration. Seeking then clamps every chapter to that second.
+      if (!pending || !video.readyState || !Number.isFinite(video.duration) || video.duration <= 0) return;
       pending = false;
       if (video.duration > 0 && position >= video.duration) position = 0;
       if (position) {
@@ -239,7 +242,10 @@
       if (playing && !nativeHls && !fallback && video.paused) play();
       video.playbackRate = rate;
       displayHeight();
-    });
+    }
+    on('loadedmetadata', beginVod);
+    on('durationchange', beginVod);
+    on('canplay', beginVod);
     on('resize', displayHeight);
     on('ratechange', () => { if (!pending) rate = video.playbackRate; });
     on('playing', () => {
@@ -287,6 +293,14 @@
     for (const event of ['pointerenter', 'focus', 'touchstart']) {
       button.addEventListener(event, warm, {once: true, passive: true});
     }
+  }
+  // A desktop visitor can read the cards while the player downloads.
+  // Keep media and metered/touch devices on demand.
+  if (matchMedia('(min-width: 960px) and (pointer: fine)').matches &&
+      !navigator.connection?.saveData && 'requestIdleCallback' in window) {
+    window.addEventListener('load', () => requestIdleCallback(() => {
+      if (!document.hidden) warm();
+    }, {timeout: 1200}), {once:true});
   }
   const params = new URLSearchParams(location.search);
   const film = params.get('film');
