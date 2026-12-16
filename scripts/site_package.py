@@ -104,12 +104,12 @@ def render(data, base=""):
     return source
 
 
-def worker(stage,data,chunk_size=4*1024**2):
+def worker(stage,data,chunk_size=4*1024**2,source_root=None):
     root = stage/"workers"
     movies = {}
     for v in data["films"]:
         path = public(v["mp4"])
-        file = stage/'pages'/path
+        file = (source_root or stage/'pages')/path
         digest = sha(file)
         movies["/"+path.as_posix()] = {"size":file.stat().st_size,"sha256":digest,"chunkSize":chunk_size}
         folder = root/"mp4-parts"/digest

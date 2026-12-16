@@ -1,0 +1,12 @@
+{
+  "name": "ue-demos",
+  "main": ".video/host/workers/range.js",
+  "compatibility_date": "2026-12-16",
+  "build": {"command": "python scripts/host_build.py workers"},
+  "assets": {
+    "directory": ".video/host/workers/workers",
+    "binding": "ASSETS",
+    "run_worker_first": ["/HexKingdom.mp4", "/Windborne-full.mp4", "/RingCraft-highlight.mp4", "/RingCraft.mp4"]
+  },
+  "observability": {"enabled": true, "traces": {"enabled": true}}
+}
