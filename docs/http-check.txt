@@ -1,0 +1,29 @@
+https://redtidev1918.github.io/UE-Demos/ HTTP/1.1 200 OK Content-Type: text/html; charset=utf-8 Cache-Control: max-age=600 Content-Encoding: gzip Age: 0 X-Cache: MISS X-Cache-Hits: 0 0.968115 4152
+https://redtidev1918.github.io/UE-Demos/vendor/videojs/video.min.js HTTP/1.1 200 OK Content-Type: application/javascript; charset=utf-8 Cache-Control: max-age=600 Content-Encoding: gzip Age: 0 X-Cache: MISS X-Cache-Hits: 0 1.180110 204017
+https://redtidev1918.github.io/UE-Demos/media/abr-v2/hex/index.m3u8 HTTP/1.1 200 OK Content-Type: application/vnd.apple.mpegurl Cache-Control: max-age=600 Age: 0 X-Cache: MISS X-Cache-Hits: 0 1.057768 313
+https://redtidev1918.github.io/UE-Demos/media/abr-v2/hex/540-000.ts HTTP/1.1 200 OK Content-Type: video/mp2t Cache-Control: max-age=600 Age: 0 X-Cache: HIT X-Cache-Hits: 1 1.190588 182924
+https://redtidev1918.github.io/UE-Demos/media/abr-v2/hex/540-000.ts HTTP/1.1 200 OK Content-Type: video/mp2t Cache-Control: max-age=600 Age: 0 X-Cache: MISS X-Cache-Hits: 0 1.171010 182924
+https://redtidev1918.github.io/UE-Demos/HexKingdom.mp4?v=first-winter HTTP/1.1 206 Partial Content Content-Type: video/mp4 Cache-Control: max-age=600 Age: 1 Content-Range: bytes 1000-2023/24972659 X-Cache: MISS X-Cache-Hits: 0 2.358372 1024
+https://redtidev1918.github.io/UE-Demos/Windborne-full.mp4 HTTP/1.1 206 Partial Content Content-Type: video/mp4 Cache-Control: max-age=600 Age: 1 Content-Range: bytes 1000-2023/24589713 X-Cache: MISS X-Cache-Hits: 0 2.206157 1024
+https://redtidev1918.github.io/UE-Demos/RingCraft-highlight.mp4 HTTP/1.1 206 Partial Content Content-Type: video/mp4 Cache-Control: max-age=600 Age: 1 Content-Range: bytes 1000-2023/19681753 X-Cache: MISS X-Cache-Hits: 0 2.024929 1024
+https://redtidev1918.github.io/UE-Demos/RingCraft.mp4 HTTP/1.1 206 Partial Content Content-Type: video/mp4 Cache-Control: max-age=600 Age: 1 Content-Range: bytes 1000-2023/22650303 X-Cache: MISS X-Cache-Hits: 0 2.282652 1024
+https://ue-demos.redtidev1918.workers.dev/ HTTP/1.1 200 OK Content-Type: text/html CF-Cache-Status: MISS Cache-Control: public, max-age=0, must-revalidate Content-Encoding: gzip 1.109304 4233
+https://ue-demos.redtidev1918.workers.dev/vendor/videojs/video.min.js HTTP/1.1 200 OK Content-Type: text/javascript CF-Cache-Status: MISS Cache-Control: public, max-age=0, must-revalidate Content-Encoding: gzip 1.103141 202269
+https://ue-demos.redtidev1918.workers.dev/media/abr-v2/hex/index.m3u8 HTTP/1.1 200 OK Content-Type: application/vnd.apple.mpegurl CF-Cache-Status: MISS Cache-Control: public, max-age=31536000, immutable Content-Encoding: gzip 0.931075 207
+https://ue-demos.redtidev1918.workers.dev/media/abr-v2/hex/540-000.ts HTTP/1.1 200 OK Content-Type: video/mp2t CF-Cache-Status: MISS Cache-Control: public, max-age=31536000, immutable 1.199295 182924
+https://ue-demos.redtidev1918.workers.dev/media/abr-v2/hex/540-000.ts HTTP/1.1 200 OK Content-Type: video/mp2t CF-Cache-Status: MISS Cache-Control: public, max-age=31536000, immutable 1.103322 182924
+https://ue-demos.redtidev1918.workers.dev/HexKingdom.mp4?v=first-winter HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISScurl: (28) Operation timed out after 18013 milliseconds with 8476051 out of 24972659 bytes received
+
+https://ue-demos.redtidev1918.workers.dev/Windborne-full.mp4 HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISScurl: (28) Operation timed out after 18001 milliseconds with 7106771 out of 24589713 bytes received
+
+https://ue-demos.redtidev1918.workers.dev/RingCraft-highlight.mp4 HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISS
+https://ue-demos.redtidev1918.workers.dev/RingCraft.mp4 HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISScurl: (28) Operation timed out after 18001 milliseconds with 10094859 out of 22650303 bytes received
+
+https://ue-demos.redtidev1918.workers.dev/media/abr-v2/hex/540-000.ts HTTP/1.1 200 OK Content-Type: video/mp2t CF-Cache-Status: HIT Cache-Control: public, max-age=31536000, immutable 1.049677 182924
+https://ue-demos.redtidev1918.workers.dev/HexKingdom.mp4?v=first-winter HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISS 1.458001 0curl: (63) Maximum file size exceeded
+
+https://ue-demos.redtidev1918.workers.dev/Windborne-full.mp4 3.143179 0curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
+
+https://ue-demos.redtidev1918.workers.dev/RingCraft-highlight.mp4 HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISS 0.655686 0curl: (63) Maximum file size exceeded
+
+https://ue-demos.redtidev1918.workers.dev/RingCraft.mp4 HTTP/1.1 200 OK Content-Type: video/mp4 CF-Cache-Status: MISS 0.676164 0curl: (63) Maximum file size exceeded
