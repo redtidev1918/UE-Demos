@@ -49,6 +49,16 @@ dialog::backdrop {background:#000c}
 .toolbar h2 {font-size:16px;margin:0 auto 0 0}
 .toolbar button {font-size:26px;width:32px}
 .player,.player .video-js,.player video {width:100%;height:auto;aspect-ratio:16/9}
+.player {position:relative}
+.play-status {position:absolute;top:10%;left:50%;transform:translateX(-50%);padding:6px 12px;background:#111d;color:#fff;font:14px/1.5 system-ui;pointer-events:none;z-index:3;text-align:center}
+.play-status:empty {display:none}
+.film-quality {flex:none;color:white;background:#242c36;border:0;font:13px system-ui;cursor:pointer;padding:0 4px}
+.seek-preview {position:absolute;bottom:34px;width:160px;height:90px;transform:translateX(-50%);border-radius:4px;box-shadow:0 1px 8px #000b;pointer-events:none}
+@media (max-width:560px) {
+  .player .video-js .vjs-remaining-time,.player .video-js .vjs-picture-in-picture-control,.player .video-js .vjs-volume-panel {display:none}
+  .player .video-js .vjs-playback-rate {width:3.4em}
+  .film-quality {font-size:12px;padding:0}
+}
 @media(max-width:1000px){
   .full {position:static}
   .projects {gap:16px}

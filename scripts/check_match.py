@@ -1,52 +1,55 @@
-"""Exercise RingCraft's two independent timelines against a running static site."""
+"""Regression tests for the two RingCraft edits, keyboard, error recovery and narrow layout."""
 import os
-import shutil
+import sys
 from playwright.sync_api import sync_playwright
 
-url = os.getenv("SITE_URL", "http://127.0.0.1:3000/")
-times = [24, 30, 38, 62, 95, 142]
+url = os.getenv("SITE_URL", "http://127.0.0.1:8765/")
+video = "document.querySelector('.player:not([hidden]) video')"
 
 
 def check(browser, width):
-    page = browser.new_page(viewport={"width": width, "height": 850}, reduced_motion="reduce")
+    page = browser.new_page(viewport={"width": width, "height": 850})
+    page.set_default_timeout(12000)
     errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(url + "#ringcraft-full")
-    assert page.locator("#chapters button:visible").count() == len(times)
-    assert page.evaluate("document.body.scrollWidth <= innerWidth")
-    for i, start in enumerate(times):
-        page.locator("#chapters button").nth(i).click()
-        assert "完整对局" in page.inner_text("#film-title")
-        page.wait_for_function("""start => {
-            const v = document.querySelector('.player:not([hidden]) video');
-            return v.videoWidth && !v.seeking && !v.paused &&
-              v.currentTime >= start && v.currentTime < start+5;
-        }""", arg=start)
-        page.locator(f"#timeline button:nth-child({i+1})[aria-current]").wait_for(timeout=5000)
-        if i == 0:
-            assert page.evaluate("document.querySelector('#screen').scrollWidth <= innerWidth")
-            page.locator("#timeline button").last.click()
-            page.wait_for_function("document.querySelector('.player:not([hidden]) video').currentTime>=142")
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url+"#ringcraft")
+    assert page.locator(".project:visible").count() == 1
+
+    def ready(test):
+        page.wait_for_function(f"()=>{{const v={video};return !v.seeking && v.readyState>=2 && {test}}}")
+
+    for moment in (3,11):
+        page.click(f'[data-start="{moment}"]')
+        ready(f"v.duration===26 && v.currentTime>={moment} && v.currentTime<{moment+2}")
+        assert page.evaluate("document.querySelector('#screen').scrollWidth<=innerWidth")
+        assert page.locator(".film-quality").is_visible()
         page.keyboard.press("Escape")
-        page.wait_for_function("videojs.getAllPlayers().length===0")
-        if width < 500:
-            break
-    page.click("#inspect")
-    assert page.locator("#chapters button:visible").count() == 3
-    page.locator("#chapters button").nth(1).click()
-    assert "精华" in page.inner_text("#film-title")
-    assert not page.is_visible("#timeline")
-    page.wait_for_function("""() => {
-        const v = document.querySelector('.player:not([hidden]) video');
-        return v.currentTime >= 10 && v.duration < 27;
-    }""")
+    page.click(".full")
+    ready("v.duration>155 && v.currentTime>.1 && v.currentTime<3")
+    page.keyboard.press("k")
+    ready("v.paused")
+    page.keyboard.press("ArrowRight")
+    ready("v.currentTime>=5 && v.paused")
+    page.keyboard.press("k")
+    ready("!v.paused")
+    # Simulate a fatal event after actual playback. Force the next HLS reload
+    # to fail on the network so only the MP4 can restore playback.
+    page.route("**/*.m3u8", lambda route: route.fulfill(status=503))
+    page.evaluate("videojs.getAllPlayers()[0].error({code:2,message:'test network interruption'})")
+    ready("v.currentSrc.includes('.mp4') && v.currentTime>=5 && !v.paused")
+    assert page.evaluate("videojs.getAllPlayers().length===1")
+    page.keyboard.press("Escape")
+    page.reload()
+    page.click(".full")
+    ready("v.duration>155 && v.currentTime>=5 && !v.paused")
+    page.keyboard.press("Escape")
     assert not errors, errors
-    page.close()
     print(width, "OK", flush=True)
+    page.close()
 
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
-    for width in (1366, 320):
+    browser = pw.chromium.launch(channel=sys.argv[1] if len(sys.argv)>1 else "chrome")
+    for width in (1366,320):
         check(browser, width)
     browser.close()

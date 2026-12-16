@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Redtide1918 · Unreal Engine 游戏作品集</title>
-<link rel="stylesheet" href="media/portfolio.css?v=ringcraft-name">
+<link rel="stylesheet" href="media/portfolio.css?v=hd3">
 </head>
 <body>
 <!-- Bootstrap Icons 1.13.2, MIT license in vendor/bootstrap-icons/LICENSE -->
@@ -100,16 +100,16 @@
     <button aria-label="关闭" autofocus>×</button>
   </div>
           <div class="player" data-title="HexKingdom｜六角王国 · 完整试玩" data-project="hexkingdom" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="media/hex-winter.jpg" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" data-mp4="HexKingdom.mp4?v=first-winter" data-playlist="media/abr-v2/hex/index.m3u8"></video>
+            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="media/hex-winter.jpg" aria-label="HexKingdom 从开局建村到首冬防守的完整试玩" data-mp4="HexKingdom.mp4?v=first-winter" data-step="5" data-playlist="media/abr-v3/hex/index.m3u8"></video>
           </div>
           <div class="player" data-title="Windborne｜御风之旅 · 房主视角" data-project="windborne" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-mp4="Windborne-full.mp4" data-playlist="media/abr-v2/windborne/index.m3u8"></video>
+            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="Windborne-poster.jpg?v=host-flight" aria-label="Windborne 双骑手同飞、掠水与屋顶着陆" data-mp4="Windborne-full.mp4" data-step="5" data-playlist="media/abr-v3/windborne/index.m3u8"></video>
           </div>
           <div class="player" data-title="RingCraft｜一拳之距 · 对局精华" data-project="ringcraft" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft｜一拳之距 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-playlist="media/abr-v2/highlight/index.m3u8"></video>
+            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft｜一拳之距 连续对局精华" data-mp4="RingCraft-highlight.mp4" data-step="1" data-playlist="media/abr-v3/highlight/index.m3u8"></video>
           </div>
           <div class="player" data-title="RingCraft｜一拳之距 · 完整对局" data-project="ringcraft" hidden>
-            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft｜一拳之距 真人试玩全程" data-mp4="RingCraft.mp4" data-playlist="media/abr-v2/full/index.m3u8"></video>
+            <video class="video-js vjs-big-play-centered" playsinline preload="none" poster="RingCraft-poster.jpg" aria-label="RingCraft｜一拳之距 真人试玩全程" data-mp4="RingCraft.mp4" data-step="3" data-playlist="media/abr-v3/full/index.m3u8"></video>
           </div>
 </dialog>
 <script>
@@ -146,77 +146,7 @@
   }
   window.addEventListener('hashchange', showProject);
   showProject();
-
-  let bundle;
-  function loadPlayer() {
-    if (!bundle) {
-      const css = document.createElement('link');
-      css.rel = 'stylesheet';
-      css.href = 'vendor/videojs/video-js.min.css';
-      document.head.append(css);
-      bundle = new Promise(resolve => {
-        const js = document.createElement('script');
-        js.src = 'vendor/videojs/video.min.js';
-        js.onload = () => {
-          const locale = document.createElement('script');
-          locale.src = 'vendor/videojs/zh-CN.js';
-          locale.onload = locale.onerror = () => resolve(window.videojs);
-          document.head.append(locale);
-        };
-        js.onerror = () => resolve(null);
-        document.head.append(js);
-        setTimeout(() => resolve(window.videojs), 2500);
-      });
-    }
-    return bundle;
-  }
-
-  const players = screen.querySelectorAll('.player');
-  for (const button of document.querySelectorAll('[data-watch]')) {
-    button.onclick = async () => {
-      const wrap = players[button.dataset.watch];
-      const video = wrap.querySelector('video');
-      const {playlist, mp4} = video.dataset;
-      screen.querySelector('h2').textContent = wrap.dataset.title;
-      screen.querySelector('a').href = mirrorBase + '#' + wrap.dataset.project;
-      wrap.hidden = false;
-      screen.showModal();
-      let player, closed = false;
-      screen.querySelector('button').onclick = () => {
-        closed = true;
-        if (player || video.src) wrap.dataset.position = video.ended ? 0 : video.currentTime;
-        if (player) player.dispose();
-        else {
-          video.pause();
-          video.removeAttribute('src');
-          video.load();
-          video.controls = false;
-        }
-        wrap.hidden = true;
-        screen.close();
-      };
-
-      const createPlayer = await loadPlayer();
-      if (closed || !screen.open) return;
-      const position = Number(button.dataset.start ?? wrap.dataset.position ?? 0);
-      if (!createPlayer) {
-        video.controls = true;
-        video.src = mp4;
-        video.currentTime = position;
-        video.play().catch(() => {});
-        return;
-      }
-      player = createPlayer(video, {
-        restoreEl: true, controls: true, autoplay: true, language: 'zh-CN',
-        html5: {vhs: {enableLowInitialPlaylist: true, useNetworkInformationApi: false}},
-        sources: [
-          {src: playlist, type: 'application/x-mpegURL'},
-          {src: mp4, type: 'video/mp4'}
-        ]
-      });
-      if (position) player.one('loadedmetadata', () => player.currentTime(position));
-    };
-  }
 </script>
+<script src="media/player.js?v=hd3"></script>
 </body>
 </html>
