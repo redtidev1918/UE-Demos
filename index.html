@@ -11,6 +11,16 @@ footer.credits {display:block;font-size:13px;line-height:1.75}
 .credits p {margin:4px 0;font:inherit;color:inherit;letter-spacing:normal}
 footer.credits a {display:inline;text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:3px}
 .credits a:hover,.credits a:focus-visible {color:#bb3722}
+details.routes {position:relative;white-space:nowrap;font-size:13px}
+.routes summary {cursor:pointer;list-style:none;padding:8px 0}
+.routes summary::-webkit-details-marker {display:none}
+.routes summary::after {content:" ▾"}
+.routes[open] summary::after {content:" ▴"}
+.routes div {position:absolute;right:0;top:100%;z-index:20;padding:5px;background:white;color:#252525;border:1px solid #ddd;border-radius:10px;box-shadow:0 6px 18px #0002}
+.routes a,.routes span {display:block;padding:10px 14px}
+.routes span {color:#666;font-size:12px}
+.routes a:hover,.routes a:focus-visible {background:#f6f4f2;color:#ad301e}
+.toolbar {position:relative;z-index:5}
 </style>
 </head>
 <body>
@@ -30,7 +40,7 @@ footer.credits a {display:inline;text-decoration:underline;text-decoration-color
   <a class="brand" href="./"><span aria-hidden="true"></span>REDTIDE1918</a>
   <nav>
     <a href="https://github.com/redtidev1918" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-    <a class="alternate" href="https://ue-demos.redtidev1918.workers.dev/">备用线路 ↗</a>
+    <details class="routes"><summary>切换线路</summary><div></div></details>
   </nav>
 </header>
 <main>
@@ -110,7 +120,7 @@ footer.credits a {display:inline;text-decoration:underline;text-decoration-color
 <dialog id="screen" aria-labelledby="film-title">
   <div class="toolbar">
     <h2 id="film-title"></h2>
-    <a class="alternate">切换线路 ↗</a>
+    <details class="routes"><summary>切换线路</summary><div></div></details>
     <button aria-label="关闭" autofocus>×</button>
   </div>
           <div class="player" data-title="HexKingdom｜六角王国 · 完整试玩" data-project="hexkingdom" hidden>
@@ -133,10 +143,41 @@ footer.credits a {display:inline;text-decoration:underline;text-decoration-color
     views.forEach(view => view.setAttribute('aria-pressed', view === button));
   });
 
-  const mirror = document.querySelector('nav .alternate');
-  if (mirror.host === location.host) mirror.href = 'https://redtidev1918.github.io/UE-Demos/';
+  const sites = [
+    ['国内服务器', 'https://114.55.249.249/'],
+    ['GitHub Pages', 'https://redtidev1918.github.io/UE-Demos/'],
+    ['Cloudflare', 'https://ue-demos.redtidev1918.workers.dev/']
+  ];
+  const menus = document.querySelectorAll('.routes');
+  for (const menu of menus) {
+    const list = menu.querySelector('div');
+    for (const [name, base] of sites) {
+      if (new URL(base).host === location.host) {
+        const label = document.createElement('span');
+        label.textContent = '当前 · ' + name;
+        list.prepend(label);
+      } else {
+        const link = document.createElement('a');
+        link.textContent = name + ' ↗';
+        link.href = base;
+        list.append(link);
+      }
+    }
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        event.preventDefault();
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  }
+  document.addEventListener('click', event => {
+    for (const menu of menus) if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.querySelector('#screen').addEventListener('close', () => {
+    document.querySelector('#screen .routes').open = false;
+  });
   const baseTitle = document.title;
-  const mirrorBase = mirror.href;
   const projects = document.querySelectorAll('.project');
   const screen = document.querySelector('#screen');
   screen.oncancel = e => {
@@ -155,12 +196,12 @@ footer.credits a {display:inline;text-decoration:underline;text-decoration-color
     const name = active?.querySelector('h3').textContent;
     document.querySelector('h1').textContent = name || '游戏作品集';
     document.title = name ? name + ' · ' + baseTitle : baseTitle;
-    mirror.href = mirrorBase + (active ? '#' + active.id : '');
+    for (const link of document.querySelectorAll("nav .routes a")) link.hash = (active ? '#' + active.id : '');
     if (active) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', showProject);
   showProject();
 </script>
-<script src="media/player.js?v=hd3"></script>
+<script src="media/player.js?v=routes1"></script>
 </body>
 </html>

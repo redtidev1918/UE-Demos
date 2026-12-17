@@ -1,9 +1,8 @@
 (() => {
   const dialog = document.querySelector('#screen');
   const panels = [...dialog.querySelectorAll('.player')];
-  const line = dialog.querySelector('a');
+  const lines = dialog.querySelectorAll('.routes a');
   const close = dialog.querySelector('button');
-  const otherSite = new URL(document.querySelector('nav .alternate').href);
   const buttons = document.querySelectorAll('[data-watch]');
   const qualityKey = 'portfolio.quality';
   const hls = 'application/x-mpegURL';
@@ -96,12 +95,15 @@
     dialog.showModal();
 
     function updateLine() {
-      const url = new URL(otherSite);
-      url.hash = panel.dataset.project;
-      url.searchParams.set('film', index);
-      url.searchParams.set('t', position.toFixed(2));
-      if (!playing) url.searchParams.set('paused', '1');
-      line.href = url;
+      for (const line of lines) {
+        const url = new URL(line.href);
+        url.search = '';
+        url.hash = panel.dataset.project;
+        url.searchParams.set('film', index);
+        url.searchParams.set('t', position.toFixed(2));
+        if (!playing) url.searchParams.set('paused', '1');
+        line.href = url;
+      }
     }
     updateLine();
     function remember() {

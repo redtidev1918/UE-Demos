@@ -87,8 +87,11 @@ def check(browser, mode):
         wait("v.currentTime>=105 && v.currentTime<109 && !v.paused")
         page.evaluate(f"{VIDEO}.pause()")
         page.wait_for_function("document.querySelector('dialog a').href.includes('paused=1')")
-        link = urlsplit(page.locator("dialog a").get_attribute("href"))
-        assert link.fragment=="hexkingdom" and link.hostname=="ue-demos.redtidev1918.workers.dev"
+        link = urlsplit(page.locator("dialog a").first.get_attribute("href"))
+        assert link.fragment=="hexkingdom" and link.hostname=="114.55.249.249"
+        assert page.locator("dialog a").count()==3
+        for href in page.locator("dialog a").evaluate_all("links => links.map(a => a.href)"):
+            assert urlsplit(href).query==link.query and urlsplit(href).fragment==link.fragment
         page.goto(URL.replace("127.0.0.1","localhost")+"?"+link.query+"#"+link.fragment)
         wait("v.paused && v.currentTime>=104.9 && v.currentTime<109 && v.readyState>=2")
         close()
